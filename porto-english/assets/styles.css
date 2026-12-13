@@ -1,0 +1,170 @@
+/* Shared base styles and accessibility layer for English Course Portfolio (Polindra 2026) */
+
+:root {
+  --bg-canvas: #0E0E0F;
+  --bg-surface: #141416;
+  --bg-container: #1C1B1C;
+  --text-primary: #F4F4F5;
+  --text-muted: #8E8E93;
+  --accent-amber: #F5A623;
+  --border-subtle: #2C2C30;
+  --border-interactive: #6C6C75;
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Pointer affordance base layer (R-39) */
+a[href],
+button,
+summary,
+select,
+label[for],
+[role="button"],
+[role="tab"],
+[role="option"] {
+  cursor: pointer;
+}
+
+:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+/* High-contrast keyboard focus ring (R-32) */
+:focus-visible {
+  outline: 2px solid #F5A623;
+  outline-offset: 2px;
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  background: #F5A623;
+  color: #291800;
+  font-family: "Fira Code", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: top 150ms ease-out;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Canvas drafting grid supporting the workspace frame motif (toggleable via dock) */
+body.canvas-grid {
+  background-color: #0E0E0F;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+body.canvas-grid-off {
+  background-color: #0E0E0F;
+  background-image: none;
+}
+
+/* Focus reading mode dims/hides floating right layers inspector */
+body.focus-mode #layers-inspector {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) translateX(12px);
+}
+
+#layers-inspector {
+  transition: opacity 150ms ease-out, transform 150ms ease-out;
+}
+
+/* Hero fluid scale to prevent horizontal overflow across 320px-1440px */
+.hero-display-word {
+  font-size: clamp(2.75rem, 11vw, 7rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+
+.hero-display-serif {
+  font-size: clamp(2.1rem, 6.2vw, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+/* Subtle spotlight behind monochrome portrait so cutout separates cleanly from #0E0E0F */
+.portrait-spotlight {
+  background: radial-gradient(circle at 50% 42%, rgba(245, 166, 35, 0.14) 0%, rgba(245, 166, 35, 0.04) 42%, rgba(14, 14, 15, 0) 70%);
+}
+
+.portrait-fade {
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 66%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 66%, rgba(0, 0, 0, 0) 100%);
+}
+
+.hero-word-shadow {
+  text-shadow: 0 12px 36px rgba(0, 0, 0, 0.7);
+}
+
+/* Interactive border contrast helper (3.30:1 on #1C1B1C) */
+.border-interactive {
+  border-color: #6C6C75;
+}
+
+/* Subtle toast feedback */
+.workspace-toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  z-index: 60;
+  background: #141416;
+  border: 1px solid #F5A623;
+  color: #F4F4F5;
+  font-family: "Fira Code", monospace;
+  font-size: 12px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease-out, transform 150ms ease-out;
+}
+
+.workspace-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Respect user motion preferences (R-39) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

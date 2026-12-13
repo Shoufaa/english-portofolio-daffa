@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Course Portfolio | Muhammad Daffa | Polindra 2026</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/app.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,600;1,600;1,700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="canvas-grid text-on-surface font-body min-h-screen antialiased selection:bg-primary selection:text-on-primary">
+  <a href="#main-content" class="skip-link" data-i18n="skip">Skip to main content</a>
+
+  <!-- LEFT FLOATING WORKSPACE TOOLBAR DOCK -->
+  <aside aria-label="Workspace tools" class="hidden lg:flex fixed left-4 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-gutter-sm bg-surface border border-outline rounded-2xl py-3 px-2 shadow-lg shadow-black/40">
+    <a href="index.html" aria-current="page" aria-label="Home frame" title="Home (index.html)" class="w-10 h-10 rounded-lg flex items-center justify-center bg-primary text-on-primary transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+    </a>
+    <a href="lessons.html" aria-label="Lessons timeline" title="Lessons (lessons.html)" class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">layers</span>
+    </a>
+    <a href="group6.html" aria-label="Group 6 case study" title="Group 6 (group6.html)" class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">polyline</span>
+    </a>
+    <a href="files.html" aria-label="Coursework files" title="Files Archive (files.html)" class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">description</span>
+    </a>
+
+    <div class="w-6 h-px bg-outline my-1" aria-hidden="true"></div>
+
+    <button type="button" id="dock-grid-toggle" aria-label="Toggle canvas grid" aria-pressed="true" title="Toggle Canvas Grid (G)" class="w-10 h-10 rounded-lg flex items-center justify-center bg-primary text-on-primary transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">grid_on</span>
+    </button>
+    <button type="button" id="dock-focus-toggle" aria-label="Toggle focus reading mode" aria-pressed="false" title="Focus Mode: Hide Layers Panel (F)" class="hidden xl:flex w-10 h-10 rounded-lg items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">center_focus_strong</span>
+    </button>
+    <button type="button" id="dock-top-btn" aria-label="Scroll to top" title="Back to top" class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_upward</span>
+    </button>
+  </aside>
+
+  <!-- RIGHT FLOATING LAYERS INSPECTOR PANEL -->
+  <aside id="layers-inspector" aria-label="Layers panel" class="hidden xl:flex fixed right-4 top-1/2 -translate-y-1/2 z-40 w-52 flex-col bg-surface border border-outline rounded-md p-3 gap-2 shadow-lg shadow-black/40">
+    <div class="flex items-center justify-between border-b border-outline pb-2">
+      <span class="font-mono text-mono-sm text-on-surface uppercase tracking-wider">LAYERS</span>
+      <span class="font-mono text-mono-sm text-on-surface-variant">100%</span>
+    </div>
+
+    <nav aria-label="Canvas layers" class="flex flex-col gap-1">
+      <a href="#home" data-layer="home" class="layer-link flex items-center gap-2 px-2 py-1.5 rounded border border-primary bg-primary-container/40 text-on-surface font-mono text-mono-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-label-sm text-primary" aria-hidden="true">tag</span>
+        <span>Home (Frame)</span>
+      </a>
+      <a href="#about" data-layer="about" class="layer-link flex items-center gap-2 px-2 py-1.5 rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-label-sm" aria-hidden="true">layers</span>
+        <span>About (Layer)</span>
+      </a>
+      <a href="lessons.html" data-layer="lessons" class="layer-link flex items-center gap-2 px-2 py-1.5 rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-label-sm" aria-hidden="true">folder</span>
+        <span>Lessons (Folder)</span>
+      </a>
+      <a href="group6.html" data-layer="group6" class="layer-link flex items-center gap-2 px-2 py-1.5 rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-label-sm" aria-hidden="true">polyline</span>
+        <span>Group 6 (Vector)</span>
+      </a>
+      <a href="files.html" data-layer="files" class="layer-link flex items-center gap-2 px-2 py-1.5 rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-label-sm" aria-hidden="true">description</span>
+        <span>Files (Document)</span>
+      </a>
+      <a href="#contact" data-layer="contact" class="layer-link flex items-center gap-2 px-2 py-1.5 rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-label-sm" aria-hidden="true">ios_share</span>
+        <span>Contact (Export)</span>
+      </a>
+    </nav>
+
+    <div class="pt-2 border-t border-outline flex flex-col gap-1.5">
+      <div class="flex items-center justify-between font-mono text-mono-sm text-on-surface-variant">
+        <span>SCROLL</span>
+        <span id="scroll-pct" class="tabular-nums text-primary">0%</span>
+      </div>
+      <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+        <div id="scroll-bar" class="h-full bg-primary rounded-full transition-all duration-state-change" style="width: 8%;"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-30 bg-canvas/90 backdrop-blur-md border-b border-outline">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-2.5 flex items-center justify-between gap-gutter-sm">
+      <a href="#home" class="font-mono text-mono-sm text-on-surface tracking-wide whitespace-nowrap py-1">
+        <span class="text-primary">[2026]</span>
+        <span class="sm:hidden">English Portfolio</span>
+        <span class="hidden sm:inline">English Course Portfolio · Polindra</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg font-mono text-mono-sm uppercase tracking-wider">
+        <a href="#home" aria-current="page" class="text-primary py-1 transition-colors duration-state-change" data-i18n="nav_home">HOME</a>
+        <a href="#about" class="text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change" data-i18n="nav_about">ABOUT</a>
+        <a href="lessons.html" class="text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change" data-i18n="nav_lessons">LESSONS</a>
+        <a href="group6.html" class="text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change" data-i18n="nav_group6">GROUP 6</a>
+        <a href="files.html" class="text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change" data-i18n="nav_files">FILES</a>
+        <a href="#contact" class="text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change" data-i18n="nav_contact">CONTACT</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <span class="font-mono text-mono-sm bg-surface-container border border-outline text-on-surface px-2.5 sm:px-3 py-1 rounded-full tabular-nums">
+          <span class="hidden sm:inline">D3TI2C · </span>2503070
+        </span>
+        <div role="group" aria-label="Language toggle" class="inline-flex items-center bg-surface-container border border-outline-strong rounded-full p-0.5 font-mono text-mono-sm">
+          <button type="button" id="lang-en" aria-pressed="true" class="min-h-[32px] px-2.5 py-0.5 rounded-full bg-primary text-on-primary transition-colors duration-state-change">EN</button>
+          <button type="button" id="lang-id" aria-pressed="false" class="min-h-[32px] px-2.5 py-0.5 rounded-full text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">ID</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- THIN SUB-HEADER METADATA LINE -->
+    <div class="border-t border-outline-variant bg-surface/80">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-1.5 flex items-center justify-between font-mono text-mono-sm text-on-surface-variant uppercase tracking-wider">
+        <span>(01) MUHAMMAD DAFFA</span>
+        <span class="hidden sm:inline text-on-surface">D3 TEKNIK INFORMATIKA · BAHASA INGGRIS</span>
+        <span>POLINDRA, ID</span>
+      </div>
+    </div>
+
+    <!-- MOBILE NAVIGATION BAR (44px+ tap targets) -->
+    <nav aria-label="Mobile navigation" class="md:hidden border-t border-outline-variant bg-canvas px-gutter-sm flex items-center justify-around">
+      <a href="index.html" aria-current="page" class="min-h-[44px] flex items-center justify-center px-3 font-mono text-mono-sm uppercase tracking-wider text-primary border-b-2 border-primary" data-i18n="nav_home">HOME</a>
+      <a href="lessons.html" class="min-h-[44px] flex items-center justify-center px-3 font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant hover:text-on-surface" data-i18n="nav_lessons">LESSONS</a>
+      <a href="group6.html" class="min-h-[44px] flex items-center justify-center px-3 font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant hover:text-on-surface" data-i18n="nav_group6">GROUP 6</a>
+      <a href="files.html" class="min-h-[44px] flex items-center justify-center px-3 font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant hover:text-on-surface" data-i18n="nav_files">FILES</a>
+    </nav>
+  </header>
+
+  <!-- MAIN WORKSPACE CANVAS -->
+  <main id="main-content" tabindex="-1" class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg lg:pl-24 lg:pr-10 xl:pr-60 pb-gutter-xl">
+
+    <!-- SECTION 01: HERO -->
+    <section id="home" class="relative pt-8 sm:pt-10 pb-12 sm:pb-16 md:min-h-[calc(100dvh-116px)] flex flex-col justify-between">
+      <div class="relative flex-1 flex flex-col items-center justify-center py-4 sm:py-8">
+
+        <!-- Lecturer attribution (visible across mobile + desktop) -->
+        <div class="flex items-center gap-2 md:self-end md:mr-10 mb-4 md:mb-2">
+          <svg width="42" height="28" viewBox="0 0 48 32" fill="none" aria-hidden="true" class="hidden md:block text-primary">
+            <path d="M44 4C30 4 18 10 8 24M8 24L16 23M8 24L10 16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span class="font-display italic text-body-lg sm:text-title-lg text-primary" data-i18n="lecturer_note">Lecturer: DIDI, M.Pd.,Gr.</span>
+        </div>
+
+        <!-- Giant Layered Display Typography + Monochrome Portrait Cutout inside subtle Figma frame bounds -->
+        <div class="relative w-full max-w-4xl py-4 px-2 sm:px-6 flex flex-col items-center justify-center select-none border border-outline/60 rounded-lg bg-surface/20">
+          <!-- Figma selection corner anchors -->
+          <span aria-hidden="true" class="w-2.5 h-2.5 bg-canvas border border-primary absolute -top-1.5 -left-1.5"></span>
+          <span aria-hidden="true" class="w-2.5 h-2.5 bg-canvas border border-primary absolute -top-1.5 -right-1.5"></span>
+          <span aria-hidden="true" class="w-2.5 h-2.5 bg-canvas border border-primary absolute -bottom-1.5 -left-1.5"></span>
+          <span aria-hidden="true" class="w-2.5 h-2.5 bg-canvas border border-primary absolute -bottom-1.5 -right-1.5"></span>
+
+          <!-- Floating Figma Pills (Desktop/Tablet) -->
+          <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-pill-white text-on-pill-white font-label text-label-sm absolute left-4 top-4 z-20 -rotate-3 shadow-sm">
+            Sessions 2–14
+          </span>
+          <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm absolute right-6 top-8 z-20 rotate-3 shadow-sm">
+            D3TI2C
+          </span>
+
+          <!-- Top Display Word: ENGLISH -->
+          <h1 class="font-headline hero-display-word text-on-surface uppercase text-center z-0 hero-word-shadow">
+            ENGLISH
+          </h1>
+
+          <!-- Center Monochrome Student Portrait Cutout -->
+          <div class="relative z-10 -my-4 sm:-my-7 w-48 sm:w-64 md:w-72 aspect-[3/4] flex items-center justify-center portrait-spotlight rounded-full">
+            <img src="assets/profile.png" width="354" height="472" fetchpriority="high" alt="Studio portrait of Muhammad Daffa Hilmi Yudhistiro" class="w-full h-full object-contain grayscale hover:grayscale-0 contrast-115 portrait-fade transition-all duration-surface-enter drop-shadow-[0_18px_32px_rgba(0,0,0,0.85)]">
+            <span class="font-display italic hero-display-serif text-primary absolute bottom-5 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap drop-shadow-md">
+              Course
+            </span>
+          </div>
+
+          <!-- Bottom Display Word: PORTFOLIO -->
+          <p aria-hidden="true" class="font-headline hero-display-word text-on-surface uppercase text-center z-0 hero-word-shadow">
+            PORTFOLIO
+          </p>
+
+          <!-- Bottom Floating Figma Pills (Desktop/Tablet) -->
+          <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-pill-blue text-on-pill-blue font-label text-label-sm absolute left-4 bottom-4 z-20 rotate-2 shadow-sm">
+            Discussion &amp; Interview
+          </span>
+          <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-pill-red text-on-pill-red font-label text-label-sm absolute right-6 bottom-5 z-20 -rotate-2 shadow-sm">
+            Polindra
+          </span>
+        </div>
+
+        <!-- Mobile-only compact tag row so mobile users see the course context pills -->
+        <div class="flex sm:hidden flex-wrap items-center justify-center gap-2 mt-5">
+          <span class="px-2.5 py-1 rounded-full bg-pill-white text-on-pill-white font-label text-label-sm">Sessions 2–14</span>
+          <span class="px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm">D3TI2C</span>
+          <span class="px-2.5 py-1 rounded-full bg-pill-blue text-on-pill-blue font-label text-label-sm">Discussion &amp; Interview</span>
+          <span class="px-2.5 py-1 rounded-full bg-pill-red text-on-pill-red font-label text-label-sm">Polindra</span>
+        </div>
+
+        <!-- Centered Amber Uppercase Subtitle -->
+        <p id="hero-subtitle" data-i18n="hero_sub" class="mt-7 sm:mt-8 font-mono text-mono-md text-primary uppercase tracking-widest text-center max-w-2xl">
+          GRAMMAR, ACADEMIC DISCUSSION &amp; IT INTERVIEW PRACTICE.
+        </p>
+
+        <!-- Primary Navigation CTAs -->
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-gutter-sm">
+          <a href="files.html" class="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-on-primary font-mono text-mono-md hover:bg-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">folder_open</span>
+            <span data-i18n="cta_files">Inspect 4 Submissions</span>
+          </a>
+          <a href="lessons.html" class="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-outline-strong bg-surface text-on-surface font-mono text-mono-md hover:border-primary hover:text-primary transition-colors duration-state-change">
+            <span data-i18n="cta_lessons">Browse 13 Lessons</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom Frame Coordinates & Scroll Trigger -->
+      <div class="flex items-center justify-between pt-6">
+        <span class="font-mono text-mono-sm text-on-surface-variant">FRAME 01 · POLINDRA 2026</span>
+        <a href="#about" aria-label="Scroll to About section" class="min-h-[44px] px-4 py-2 rounded-full border border-outline-strong bg-surface hover:border-primary text-on-surface hover:text-primary inline-flex items-center gap-1.5 font-mono text-mono-sm transition-colors duration-state-change">
+          <span data-i18n="scroll_label">SCROLL</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 02: ABOUT & COURSE MASTERY -->
+    <section id="about" class="py-16 sm:py-20 border-t border-outline">
+      <div class="mb-gutter-lg sm:mb-gutter-xl">
+        <span class="font-mono text-mono-sm text-primary uppercase tracking-widest" data-i18n="sec02_label">(02) · ABOUT &amp; COURSE OVERVIEW</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Left 2/3 Column: Bold Editorial Statement with Restrained Amber Accents -->
+        <div class="lg:col-span-8">
+          <h2 id="about-statement" data-i18n="about_stmt" data-i18n-html class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface leading-snug text-pretty">
+            I am <span class="bg-primary-container text-primary px-2 py-0.5 rounded-sm inline-block">Muhammad Daffa Hilmi Yudhistiro</span>, a D3 Informatics Engineering student at Politeknik Negeri Indramayu documenting <span class="border-b-2 border-primary/70">14 sessions</span> of English grammar, group discussions, and IT interview practice guided by <span class="bg-primary-container text-primary px-2 py-0.5 rounded-sm inline-block">DIDI, M.Pd.,Gr.</span>
+          </h2>
+        </div>
+
+        <!-- Right 1/3 Column: 3 Stacked Big-Number Stat Rows -->
+        <div class="lg:col-span-4 flex flex-col border-t border-outline">
+          <div class="py-gutter-md border-b border-outline flex items-baseline justify-between gap-gutter-md">
+            <span class="font-mono text-mono-sm text-on-surface-variant uppercase" data-i18n="stat_1">NO. 01 COURSE SESSIONS</span>
+            <span class="font-headline text-headline-lg text-on-surface tabular-nums">14</span>
+          </div>
+          <div class="py-gutter-md border-b border-outline flex items-baseline justify-between gap-gutter-md">
+            <span class="font-mono text-mono-sm text-on-surface-variant uppercase" data-i18n="stat_2">NO. 02 ESSAY QUESTIONS</span>
+            <span class="font-headline text-headline-lg text-primary tabular-nums">60+</span>
+          </div>
+          <div class="py-gutter-md border-b border-outline flex items-baseline justify-between gap-gutter-md">
+            <span class="font-mono text-mono-sm text-on-surface-variant uppercase" data-i18n="stat_3">NO. 03 COURSEWORK FILES</span>
+            <span class="font-headline text-headline-lg text-on-surface tabular-nums">4</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: TOPICS & SKILLS MASTERED (Unified Palette, Clickable Filters to lessons.html) -->
+      <div id="lessons" class="mt-14 sm:mt-16 pt-10 sm:pt-12 border-t border-outline">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-gutter-xl">
+          <h3 class="font-mono text-mono-md text-on-surface uppercase tracking-widest" data-i18n="skills_heading">TOPICS &amp; SKILLS FOCUS</h3>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-i18n="skills_sub">CLICK ANY MODULE TO OPEN LESSONS</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-md">
+          <a href="lessons.html?filter=grammar" class="group bg-surface/60 hover:bg-surface border border-outline hover:border-primary rounded-lg p-gutter-md flex flex-col items-center text-center gap-gutter-sm transition-colors duration-state-change">
+            <div class="relative w-20 h-20 flex items-center justify-center">
+              <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
+                <circle cx="40" cy="40" r="34" stroke="#2C2C30" stroke-width="4" fill="none"></circle>
+                <circle cx="40" cy="40" r="34" stroke="#F5A623" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="10.7"></circle>
+              </svg>
+              <span class="absolute font-mono text-title-lg text-on-surface group-hover:text-primary transition-colors">Gr</span>
+            </div>
+            <p class="font-mono text-mono-sm text-on-surface-variant group-hover:text-on-surface tabular-nums">Grammar &amp; Tenses (95%)</p>
+          </a>
+
+          <a href="lessons.html?filter=discussion" class="group bg-surface/60 hover:bg-surface border border-outline hover:border-primary rounded-lg p-gutter-md flex flex-col items-center text-center gap-gutter-sm transition-colors duration-state-change">
+            <div class="relative w-20 h-20 flex items-center justify-center">
+              <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
+                <circle cx="40" cy="40" r="34" stroke="#2C2C30" stroke-width="4" fill="none"></circle>
+                <circle cx="40" cy="40" r="34" stroke="#F5A623" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="17.1"></circle>
+              </svg>
+              <span class="absolute font-mono text-title-lg text-on-surface group-hover:text-primary transition-colors">Dc</span>
+            </div>
+            <p class="font-mono text-mono-sm text-on-surface-variant group-hover:text-on-surface tabular-nums">Group Discussion (92%)</p>
+          </a>
+
+          <a href="lessons.html?filter=interview" class="group bg-surface/60 hover:bg-surface border border-outline hover:border-primary rounded-lg p-gutter-md flex flex-col items-center text-center gap-gutter-sm transition-colors duration-state-change">
+            <div class="relative w-20 h-20 flex items-center justify-center">
+              <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
+                <circle cx="40" cy="40" r="34" stroke="#2C2C30" stroke-width="4" fill="none"></circle>
+                <circle cx="40" cy="40" r="34" stroke="#F5A623" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="12.8"></circle>
+              </svg>
+              <span class="absolute font-mono text-title-lg text-on-surface group-hover:text-primary transition-colors">Iv</span>
+            </div>
+            <p class="font-mono text-mono-sm text-on-surface-variant group-hover:text-on-surface tabular-nums">IT Interview (94%)</p>
+          </a>
+
+          <a href="lessons.html?filter=interview" class="group bg-surface/60 hover:bg-surface border border-outline hover:border-primary rounded-lg p-gutter-md flex flex-col items-center text-center gap-gutter-sm transition-colors duration-state-change">
+            <div class="relative w-20 h-20 flex items-center justify-center">
+              <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
+                <circle cx="40" cy="40" r="34" stroke="#2C2C30" stroke-width="4" fill="none"></circle>
+                <circle cx="40" cy="40" r="34" stroke="#F4F4F5" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="21.4"></circle>
+              </svg>
+              <span class="absolute font-mono text-title-lg text-on-surface group-hover:text-primary transition-colors">Pr</span>
+            </div>
+            <p class="font-mono text-mono-sm text-on-surface-variant group-hover:text-on-surface tabular-nums">Presentation (90%)</p>
+          </a>
+
+          <a href="lessons.html?filter=discussion" class="group bg-surface/60 hover:bg-surface border border-outline hover:border-primary rounded-lg p-gutter-md flex flex-col items-center text-center gap-gutter-sm transition-colors duration-state-change">
+            <div class="relative w-20 h-20 flex items-center justify-center">
+              <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
+                <circle cx="40" cy="40" r="34" stroke="#2C2C30" stroke-width="4" fill="none"></circle>
+                <circle cx="40" cy="40" r="34" stroke="#F4F4F5" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="19.2"></circle>
+              </svg>
+              <span class="absolute font-mono text-title-lg text-on-surface group-hover:text-primary transition-colors">Wr</span>
+            </div>
+            <p class="font-mono text-mono-sm text-on-surface-variant group-hover:text-on-surface tabular-nums">Academic Writing (91%)</p>
+          </a>
+
+          <a href="group6.html" class="group bg-surface/60 hover:bg-surface border border-outline hover:border-primary rounded-lg p-gutter-md flex flex-col items-center text-center gap-gutter-sm transition-colors duration-state-change">
+            <div class="relative w-20 h-20 flex items-center justify-center">
+              <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
+                <circle cx="40" cy="40" r="34" stroke="#2C2C30" stroke-width="4" fill="none"></circle>
+                <circle cx="40" cy="40" r="34" stroke="#F4F4F5" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="23.5"></circle>
+              </svg>
+              <span class="absolute font-mono text-title-lg text-on-surface group-hover:text-primary transition-colors">Sp</span>
+            </div>
+            <p class="font-mono text-mono-sm text-on-surface-variant group-hover:text-on-surface tabular-nums">Speaking Practice (89%)</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: SELECTED COURSEWORK & FILES SHOWCASE -->
+    <section id="group6" class="py-16 sm:py-20 border-t border-outline">
+      <div id="files" class="flex items-center justify-between mb-gutter-xl">
+        <span class="font-mono text-mono-sm text-primary uppercase tracking-widest" data-i18n="sec03_label">(03) · COURSEWORK &amp; ARCHIVE</span>
+        <span class="font-mono text-mono-sm text-on-surface-variant">[ POLINDRA 2026 ]</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <!-- Left Column: Index, Title, Tags, Up/Down Switchers, Primary CTA -->
+        <div class="lg:col-span-5 flex flex-col items-start gap-gutter-md">
+          <span id="showcase-index" class="font-headline text-6xl sm:text-display-xl text-primary leading-none tabular-nums">01</span>
+          <h2 id="showcase-title" class="font-headline text-headline-md text-on-surface uppercase text-balance">
+            GROUP 6: DISCUSSION &amp; INTERVIEW PRACTICE
+          </h2>
+          <p id="showcase-tags" class="font-mono text-mono-sm text-on-surface-variant uppercase tracking-wider">
+            MAKALAH PDF · 16 PAGES · WITH DELON NURJATI (2503109)
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" id="prev-file" aria-label="Previous coursework item" class="w-11 h-11 rounded-full border border-outline-strong bg-surface text-on-surface flex items-center justify-center hover:border-primary hover:text-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_upward</span>
+              </button>
+              <button type="button" id="next-file" aria-label="Next coursework item" class="w-11 h-11 rounded-full border border-outline-strong bg-surface text-on-surface flex items-center justify-center hover:border-primary hover:text-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_downward</span>
+              </button>
+            </div>
+
+            <button type="button" id="open-modal-btn" class="min-h-[44px] inline-flex items-center gap-gutter-sm bg-primary text-on-primary font-mono text-mono-md px-gutter-lg py-3 rounded-lg hover:bg-on-primary-container transition-colors duration-state-change">
+              <span data-i18n="inspect_cta">INSPECT &amp; DOWNLOAD</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Center/Right: Stacked Document Preview Card (No nested interactive controls) -->
+        <div class="lg:col-span-7 flex flex-col items-center">
+          <div class="relative w-full max-w-lg py-4 sm:py-6">
+            <div aria-hidden="true" class="hidden sm:block absolute inset-x-6 top-2 bottom-10 bg-surface-container-high border border-outline rounded-lg rotate-2 opacity-60"></div>
+            <div aria-hidden="true" class="hidden sm:block absolute inset-x-3 top-4 bottom-8 bg-surface-container border border-outline rounded-lg -rotate-1 opacity-80"></div>
+
+            <article class="relative z-10 bg-surface border border-outline rounded-lg p-gutter-lg shadow-xl shadow-black/40 flex flex-col gap-4">
+              <div class="flex items-center justify-between border-b border-outline pb-3">
+                <span id="card-badge" class="font-mono text-mono-sm text-primary uppercase">DOCUMENT 01 / 04</span>
+                <span id="card-format" class="font-mono text-mono-sm bg-primary-container text-primary px-2.5 py-0.5 rounded-sm">PDF · ACADEMIC PAPER</span>
+              </div>
+
+              <button type="button" id="center-frame-btn" class="text-left group rounded-md p-2 -mx-2 hover:bg-surface-container/70 transition-colors duration-state-change">
+                <h3 id="card-title" class="font-headline text-title-lg text-on-surface group-hover:text-primary transition-colors mb-2">
+                  Group 6 Paper: Discussion &amp; Interview
+                </h3>
+                <p id="card-desc" class="text-body-md text-on-surface-variant">
+                  Collaborative academic paper covering structured English group discussion techniques and IT technical interview simulations.
+                </p>
+              </button>
+
+              <!-- 4-File Quick Selector Tabs -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-3 border-t border-outline" role="tablist" aria-label="Select coursework document">
+                <button type="button" role="tab" aria-selected="true" data-idx="0" class="file-pill min-h-[44px] text-left px-3 py-2 rounded border border-primary bg-primary-container/40 font-mono text-mono-sm text-on-surface transition-colors">
+                  01 · Group 6 Paper (PDF)
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-idx="1" class="file-pill min-h-[44px] text-left px-3 py-2 rounded border border-outline-strong bg-surface-container font-mono text-mono-sm text-on-surface-variant hover:text-on-surface transition-colors">
+                  02 · Group 6 Slides (PDF)
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-idx="2" class="file-pill min-h-[44px] text-left px-3 py-2 rounded border border-outline-strong bg-surface-container font-mono text-mono-sm text-on-surface-variant hover:text-on-surface transition-colors">
+                  03 · Sessions 2–7 (DOCX)
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-idx="3" class="file-pill min-h-[44px] text-left px-3 py-2 rounded border border-outline-strong bg-surface-container font-mono text-mono-sm text-on-surface-variant hover:text-on-surface transition-colors">
+                  04 · Sessions 9–14 (DOCX)
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <a id="open-reader-link" href="files.html?doc=0" class="font-mono text-mono-sm text-primary hover:underline uppercase tracking-wider mt-2 text-center py-2" data-i18n="open_full_archive">
+            OPEN IN FULL DOCUMENT INSPECTOR →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / EXPORT FOOTER -->
+    <footer id="contact" class="pt-12 pb-8 border-t border-outline flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+      <div>
+        <p class="font-mono text-mono-sm text-primary uppercase">CONTACT (EXPORT) · POLITEKNIK NEGERI INDRAMAYU</p>
+        <p class="text-body-md text-on-surface-variant mt-1">
+          Muhammad Daffa Hilmi Yudhistiro (2503070) · D3 Teknik Informatika · Class D3TI2C
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-sm font-mono text-mono-sm text-on-surface-variant">
+        <a href="lessons.html" class="hover:text-primary transition-colors">LESSONS</a>
+        <span aria-hidden="true">·</span>
+        <a href="group6.html" class="hover:text-primary transition-colors">GROUP 6</a>
+        <span aria-hidden="true">·</span>
+        <a href="files.html" class="hover:text-primary transition-colors">FILES</a>
+        <span aria-hidden="true">·</span>
+        <span class="text-on-surface">2026</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- FILE INSPECTOR MODAL -->
+  <div id="file-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 bg-canvas/85 backdrop-blur-md flex items-center justify-center p-gutter-md sm:p-gutter-lg overscroll-contain">
+    <div class="bg-surface border border-outline-strong rounded-lg max-w-lg w-full p-gutter-lg flex flex-col gap-gutter-md shadow-2xl shadow-black/60">
+      <div class="flex items-center justify-between border-b border-outline pb-3">
+        <span id="modal-tag" class="font-mono text-mono-sm text-primary uppercase">COURSEWORK ARCHIVE</span>
+        <button type="button" id="close-modal" aria-label="Close file inspector" class="w-10 h-10 rounded-full border border-outline-strong text-on-surface-variant hover:text-on-surface hover:border-primary flex items-center justify-center transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <h3 id="modal-title" class="font-headline text-headline-md text-on-surface">Group 6: Discussion &amp; Interview Practice</h3>
+      <p id="modal-body" class="text-body-md text-on-surface-variant" data-i18n="modal_body">
+        Compiled by Muhammad Daffa Hilmi Yudhistiro (2503070) &amp; Delon Nurjati (2503109). Guided by DIDI, M.Pd.,Gr. at Politeknik Negeri Indramayu.
+      </p>
+      <div class="bg-surface-container border border-outline rounded p-gutter-md font-mono text-mono-sm text-on-surface-variant flex flex-col gap-1.5 break-all">
+        <span id="modal-meta-1">FILE: Makalah_Discussion_and_Interview_Practice_Group_6.pdf</span>
+        <span id="modal-meta-2">SCOPE: SESSIONS 2–14 · D3TI2C</span>
+        <span id="modal-meta-3">STATUS: VERIFIED COURSEWORK SUBMISSION</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-end gap-gutter-sm pt-2">
+        <a id="modal-files-page" href="files.html?doc=0" class="min-h-[44px] inline-flex items-center px-4 py-2 rounded-lg border border-outline-strong font-mono text-mono-sm text-on-surface hover:border-primary transition-colors">
+          READER VIEW
+        </a>
+        <a id="modal-preview" href="assets/Makalah_Discussion_and_Interview_Practice_Group_6.pdf" target="_blank" rel="noopener" class="min-h-[44px] inline-flex items-center px-4 py-2 rounded-lg border border-outline-strong font-mono text-mono-sm text-on-surface hover:border-primary transition-colors">
+          OPEN PDF ↗
+        </a>
+        <a id="modal-download" href="assets/Makalah_Discussion_and_Interview_Practice_Group_6.pdf" download class="min-h-[44px] inline-flex items-center px-5 py-2 rounded-lg bg-primary text-on-primary font-mono text-mono-sm hover:bg-on-primary-container transition-colors">
+          DOWNLOAD FILE ↓
+        </a>
+        <button type="button" id="close-modal-2" class="min-h-[44px] px-4 py-2 rounded-lg border border-outline-strong font-mono text-mono-sm text-on-surface-variant hover:text-on-surface hover:border-primary transition-colors">
+          CLOSE
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const items = [
+        {
+          index: "01",
+          title: "GROUP 6: DISCUSSION & INTERVIEW PRACTICE",
+          titleId: "KELOMPOK 6: PRAKTIK DISKUSI & WAWANCARA",
+          tags: "MAKALAH PDF · 16 PAGES · WITH DELON NURJATI (2503109)",
+          badge: "DOCUMENT 01 / 04",
+          format: "PDF · ACADEMIC PAPER",
+          cardTitle: "Group 6 Paper: Discussion & Interview",
+          cardTitleId: "Makalah Kelompok 6: Diskusi & Wawancara",
+          cardDesc: "Collaborative academic paper covering structured English group discussion techniques and IT technical interview simulations.",
+          cardDescId: "Makalah akademik kolaboratif yang membahas teknik diskusi kelompok berbahasa Inggris dan simulasi wawancara teknis IT.",
+          meta1: "FILE: Makalah_Discussion_and_Interview_Practice_Group_6.pdf (255 KB)",
+          meta2: "AUTHORS: Muhammad Daffa (2503070) & Delon Nurjati (2503109)",
+          href: "assets/Makalah_Discussion_and_Interview_Practice_Group_6.pdf",
+          isPdf: true
+        },
+        {
+          index: "02",
+          title: "GROUP 6: PRESENTATION SLIDES DECK",
+          titleId: "KELOMPOK 6: SALINDIA PRESENTASI",
+          tags: "PRESENTATION SLIDES PDF · 10 SLIDES · POLINDRA 2026",
+          badge: "DOCUMENT 02 / 04",
+          format: "PDF · SLIDE DECK",
+          cardTitle: "Group 6 Presentation Slides",
+          cardTitleId: "Slide Presentasi Kelompok 6",
+          cardDesc: "Visual slide deck used during the in-class English academic discussion and mock IT engineering interview session.",
+          cardDescId: "Deck slide presentasi yang digunakan pada sesi diskusi akademik Bahasa Inggris dan simulasi wawancara IT di kelas.",
+          meta1: "FILE: English_Group_6_Slides.pdf (4.8 MB)",
+          meta2: "LECTURER: DIDI, M.Pd.,Gr. · CLASS D3TI2C",
+          href: "assets/English_Group_6_Slides.pdf",
+          isPdf: true
+        },
+        {
+          index: "03",
+          title: "INDIVIDUAL ASSIGNMENTS: SESSIONS 2 TO 7",
+          titleId: "TUGAS INDIVIDU: PERTEMUAN 2 SAMPAI 7",
+          tags: "DOCX ARCHIVE · 19 PAGES · 30 ESSAY QUESTIONS & KEYS",
+          badge: "DOCUMENT 03 / 04",
+          format: "DOCX · INDIVIDUAL",
+          cardTitle: "Individual Assignments (Sessions 2–7)",
+          cardTitleId: "Tugas Individu (Pertemuan 2–7)",
+          cardDesc: "First-half bilingual coursework compilation documenting English grammar drills, tenses, and technical reading comprehension.",
+          cardDescId: "Kompilasi tugas paruh pertama (EN + ID) yang berisi latihan tata bahasa Inggris, tenses, dan pemahaman bacaan teknis.",
+          meta1: "FILE: Tugas_Individu_Sesi_2_sampai_7_Daffa_Bahasa_Inggris.docx (108 KB)",
+          meta2: "SCOPE: Grammar, Tenses & Academic Writing (EN + ID)",
+          href: "assets/Tugas_Individu_Sesi_2_sampai_7_Daffa_Bahasa_Inggris.docx",
+          isPdf: false
+        },
+        {
+          index: "04",
+          title: "INDIVIDUAL ASSIGNMENTS: SESSIONS 9 TO 14",
+          titleId: "TUGAS INDIVIDU: PERTEMUAN 9 SAMPAI 14",
+          tags: "DOCX ARCHIVE · 19 PAGES · 30 ESSAY QUESTIONS & KEYS",
+          badge: "DOCUMENT 04 / 04",
+          format: "DOCX · INDIVIDUAL",
+          cardTitle: "Individual Assignments (Sessions 9–14)",
+          cardTitleId: "Tugas Individu (Pertemuan 9–14)",
+          cardDesc: "Second-half bilingual coursework compilation covering professional speaking, IT job interview answers, and presentation reflections.",
+          cardDescId: "Kompilasi tugas paruh kedua (EN + ID) yang mencakup praktik berbicara profesional, jawaban wawancara IT, dan refleksi presentasi.",
+          meta1: "FILE: Tugas_Individu_Sesi_9_sampai_14_Daffa_Bahasa_Inggris.docx (109 KB)",
+          meta2: "SCOPE: Discussion, IT Interview Practice & Presentation (EN + ID)",
+          href: "assets/Tugas_Individu_Sesi_9_sampai_14_Daffa_Bahasa_Inggris.docx",
+          isPdf: false
+        }
+      ];
+
+      const dict = {
+        en: {
+          skip: "Skip to main content",
+          nav_home: "HOME",
+          nav_about: "ABOUT",
+          nav_lessons: "LESSONS",
+          nav_group6: "GROUP 6",
+          nav_files: "FILES",
+          nav_contact: "CONTACT",
+          lecturer_note: "Lecturer: DIDI, M.Pd.,Gr.",
+          hero_sub: "GRAMMAR, ACADEMIC DISCUSSION & IT INTERVIEW PRACTICE.",
+          cta_files: "Inspect 4 Submissions",
+          cta_lessons: "Browse 13 Lessons",
+          scroll_label: "SCROLL",
+          sec02_label: "(02) · ABOUT & COURSE OVERVIEW",
+          about_stmt: 'I am <span class="bg-primary-container text-primary px-2 py-0.5 rounded-sm inline-block">Muhammad Daffa Hilmi Yudhistiro</span>, a D3 Informatics Engineering student at Politeknik Negeri Indramayu documenting <span class="border-b-2 border-primary/70">14 sessions</span> of English grammar, group discussions, and IT interview practice guided by <span class="bg-primary-container text-primary px-2 py-0.5 rounded-sm inline-block">DIDI, M.Pd.,Gr.</span>',
+          stat_1: "NO. 01 COURSE SESSIONS",
+          stat_2: "NO. 02 ESSAY QUESTIONS",
+          stat_3: "NO. 03 COURSEWORK FILES",
+          skills_heading: "TOPICS & SKILLS FOCUS",
+          skills_sub: "CLICK ANY MODULE TO OPEN LESSONS",
+          sec03_label: "(03) · COURSEWORK & ARCHIVE",
+          inspect_cta: "INSPECT & DOWNLOAD",
+          open_full_archive: "OPEN IN FULL DOCUMENT INSPECTOR →",
+          modal_body: "Compiled by Muhammad Daffa Hilmi Yudhistiro (2503070) & Delon Nurjati (2503109). Guided by DIDI, M.Pd.,Gr. at Politeknik Negeri Indramayu."
+        },
+        id: {
+          skip: "Langsung ke konten utama",
+          nav_home: "BERANDA",
+          nav_about: "TENTANG",
+          nav_lessons: "MATERI",
+          nav_group6: "KELOMPOK 6",
+          nav_files: "BERKAS",
+          nav_contact: "KONTAK",
+          lecturer_note: "Dosen Pengampu: DIDI, M.Pd.,Gr.",
+          hero_sub: "TATA BAHASA, DISKUSI AKADEMIK & LATIHAN WAWANCARA IT.",
+          cta_files: "Lihat 4 Dokumen Tugas",
+          cta_lessons: "Jelajahi 13 Pertemuan",
+          scroll_label: "GULIR",
+          sec02_label: "(02) · TENTANG & RINGKASAN MATA KULIAH",
+          about_stmt: 'Saya <span class="bg-primary-container text-primary px-2 py-0.5 rounded-sm inline-block">Muhammad Daffa Hilmi Yudhistiro</span>, mahasiswa D3 Teknik Informatika di Politeknik Negeri Indramayu yang mendokumentasikan <span class="border-b-2 border-primary/70">14 pertemuan</span> materi English grammar, diskusi kelompok, dan latihan wawancara IT bersama dosen <span class="bg-primary-container text-primary px-2 py-0.5 rounded-sm inline-block">DIDI, M.Pd.,Gr.</span>',
+          stat_1: "NO. 01 PERTEMUAN KULIAH",
+          stat_2: "NO. 02 SOAL ESAI & KUNCI",
+          stat_3: "NO. 03 ARSIP DOKUMEN",
+          skills_heading: "FOKUS TOPIK & KETERAMPILAN",
+          skills_sub: "KLIK MODUL UNTUK MEMBUKA MATERI",
+          sec03_label: "(03) · ARSIP TUGAS & DOKUMEN",
+          inspect_cta: "PRATINJAU & UNDUH",
+          open_full_archive: "BUKA DI INSPEKTOR DOKUMEN →",
+          modal_body: "Disusun oleh Muhammad Daffa Hilmi Yudhistiro (2503070) & Delon Nurjati (2503109). Dibimbing oleh DIDI, M.Pd.,Gr. di Politeknik Negeri Indramayu."
+        }
+      };
+
+      let currentIdx = 0;
+
+      function renderItem(idx) {
+        currentIdx = (idx + items.length) % items.length;
+        const item = items[currentIdx];
+        const isId = globalThis.PortfolioUI.getLanguage() === 'id';
+
+        document.getElementById("showcase-index").textContent = item.index;
+        document.getElementById("showcase-title").textContent = isId ? item.titleId : item.title;
+        document.getElementById("showcase-tags").textContent = item.tags;
+        document.getElementById("card-badge").textContent = item.badge;
+        document.getElementById("card-format").textContent = item.format;
+        document.getElementById("card-title").textContent = isId ? item.cardTitleId : item.cardTitle;
+        document.getElementById("card-desc").textContent = isId ? item.cardDescId : item.cardDesc;
+        document.getElementById("modal-title").textContent = isId ? item.titleId : item.title;
+        document.getElementById("modal-meta-1").textContent = item.meta1;
+        document.getElementById("modal-meta-2").textContent = item.meta2;
+        document.getElementById("open-reader-link").setAttribute("href", `files.html?doc=${currentIdx}`);
+        document.getElementById("modal-files-page").setAttribute("href", `files.html?doc=${currentIdx}`);
+
+        const dlBtn = document.getElementById("modal-download");
+        const prevBtn = document.getElementById("modal-preview");
+        dlBtn.setAttribute("href", item.href);
+        if (item.isPdf) {
+          prevBtn.hidden = false;
+          prevBtn.setAttribute("href", item.href);
+        } else {
+          prevBtn.hidden = true;
+        }
+
+        document.querySelectorAll(".file-pill").forEach((pill, i) => {
+          const active = i === currentIdx;
+          pill.setAttribute("aria-selected", String(active));
+          pill.classList.toggle("border-primary", active);
+          pill.classList.toggle("bg-primary-container/40", active);
+          pill.classList.toggle("text-on-surface", active);
+          pill.classList.toggle("border-outline-strong", !active);
+          pill.classList.toggle("bg-surface-container", !active);
+          pill.classList.toggle("text-on-surface-variant", !active);
+        });
+      }
+
+      document.getElementById("prev-file").addEventListener("click", () => renderItem(currentIdx - 1));
+      document.getElementById("next-file").addEventListener("click", () => renderItem(currentIdx + 1));
+
+      document.querySelectorAll(".file-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          renderItem(Number(pill.getAttribute("data-idx")));
+        });
+      });
+
+      const modal = document.getElementById("file-modal");
+      let lastTrigger = null;
+      let releaseTrap = () => {};
+
+      function openModal(triggerEl) {
+        lastTrigger = triggerEl || document.activeElement;
+        renderItem(currentIdx);
+        modal.hidden = false;
+        releaseTrap = globalThis.PortfolioUI.trapFocus(modal, closeModal);
+      }
+
+      function closeModal() {
+        modal.hidden = true;
+        releaseTrap();
+        if (lastTrigger && typeof lastTrigger.focus === "function") {
+          lastTrigger.focus();
+        }
+      }
+
+      document.getElementById("open-modal-btn").addEventListener("click", (e) => openModal(e.currentTarget));
+      document.getElementById("center-frame-btn").addEventListener("click", (e) => openModal(e.currentTarget));
+      document.getElementById("close-modal").addEventListener("click", closeModal);
+      document.getElementById("close-modal-2").addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
+      // Active layer sync on scroll
+      const layerLinks = document.querySelectorAll(".layer-link");
+      const sections = ["home", "about", "lessons", "group6", "files", "contact"];
+      function syncLayerHighlight() {
+        let activeId = "home";
+        for (const id of sections) {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= 240) {
+            activeId = id;
+          }
+        }
+        layerLinks.forEach((link) => {
+          const isMatch = link.getAttribute("data-layer") === activeId;
+          link.classList.toggle("border-primary", isMatch);
+          link.classList.toggle("bg-primary-container/40", isMatch);
+          link.classList.toggle("text-on-surface", isMatch);
+          link.classList.toggle("border-transparent", !isMatch);
+          link.classList.toggle("text-on-surface-variant", !isMatch);
+        });
+      }
+      window.addEventListener("scroll", syncLayerHighlight, { passive: true });
+      syncLayerHighlight();
+
+      document.addEventListener("DOMContentLoaded", () => {
+        globalThis.PortfolioUI.initLanguage(dict, () => renderItem(currentIdx));
+      });
+    })();
+  </script>
+</body>
+</html>

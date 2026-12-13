@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lessons (Sessions 2-14) | Muhammad Daffa | Polindra 2026</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/app.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,600;1,600;1,700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="canvas-grid text-on-surface font-body min-h-screen antialiased selection:bg-primary selection:text-on-primary">
+  <a href="#main-content" class="skip-link" data-i18n="skip">Skip to main content</a>
+
+  <!-- LEFT FLOATING WORKSPACE TOOLBAR DOCK -->
+  <aside aria-label="Workspace tools" class="hidden lg:flex fixed left-4 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-gutter-sm bg-surface border border-outline rounded-2xl py-3 px-2 shadow-lg shadow-black/40">
+    <a href="index.html" aria-label="Home frame" title="Home (index.html)" class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+    </a>
+    <a href="lessons.html" aria-current="page" aria-label="Lessons timeline" title="Lessons (lessons.html)" class="w-10 h-10 rounded-lg flex items-center justify-center bg-primary text-on-primary transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">layers</span>
+    </a>
+    <a href="group6.html" aria-label="Group 6 case study" title="Group 6 (group6.html)" class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">polyline</span>
+    </a>
+    <a href="files.html" aria-label="Coursework files" title="Files Archive (files.html)" class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">description</span>
+    </a>
+
+    <div class="w-6 h-px bg-outline my-1" aria-hidden="true"></div>
+
+    <button type="button" id="dock-grid-toggle" aria-label="Toggle canvas grid" aria-pressed="true" title="Toggle Canvas Grid (G)" class="w-10 h-10 rounded-lg flex items-center justify-center bg-primary text-on-primary transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">grid_on</span>
+    </button>
+    <button type="button" id="dock-focus-toggle" aria-label="Toggle focus reading mode" aria-pressed="false" title="Focus Mode: Hide Layers Panel (F)" class="hidden xl:flex w-10 h-10 rounded-lg items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">center_focus_strong</span>
+    </button>
+    <button type="button" id="dock-top-btn" aria-label="Scroll to top" title="Back to top" class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_upward</span>
+    </button>
+  </aside>
+
+  <!-- RIGHT FLOATING LAYERS INSPECTOR PANEL -->
+  <aside id="layers-inspector" aria-label="Layers panel" class="hidden xl:flex fixed right-4 top-1/2 -translate-y-1/2 z-40 w-52 flex-col bg-surface border border-outline rounded-md p-3 gap-2 shadow-lg shadow-black/40">
+    <div class="flex items-center justify-between border-b border-outline pb-2">
+      <span class="font-mono text-mono-sm text-on-surface uppercase tracking-wider">LAYERS</span>
+      <span class="font-mono text-mono-sm text-on-surface-variant">100%</span>
+    </div>
+
+    <nav aria-label="Canvas layers" class="flex flex-col gap-1">
+      <a href="index.html#home" class="flex items-center gap-2 px-2 py-1.5 rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-label-sm" aria-hidden="true">tag</span>
+        <span>Home (Frame)</span>
+      </a>
+      <a href="index.html#about" class="flex items-center gap-2 px-2 py-1.5 rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-label-sm" aria-hidden="true">layers</span>
+        <span>About (Layer)</span>
+      </a>
+      <a href="lessons.html" aria-current="page" class="flex items-center gap-2 px-2 py-1.5 rounded border border-primary bg-primary-container/40 text-on-surface font-mono text-mono-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-label-sm text-primary" aria-hidden="true">folder</span>
+        <span>Lessons (Folder)</span>
+      </a>
+      <a href="group6.html" class="flex items-center gap-2 px-2 py-1.5 rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-label-sm" aria-hidden="true">polyline</span>
+        <span>Group 6 (Vector)</span>
+      </a>
+      <a href="files.html" class="flex items-center gap-2 px-2 py-1.5 rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-label-sm" aria-hidden="true">description</span>
+        <span>Files (Document)</span>
+      </a>
+      <a href="#contact" class="flex items-center gap-2 px-2 py-1.5 rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-label-sm" aria-hidden="true">ios_share</span>
+        <span>Contact (Export)</span>
+      </a>
+    </nav>
+
+    <div class="pt-2 border-t border-outline flex flex-col gap-1.5">
+      <div class="flex items-center justify-between font-mono text-mono-sm text-on-surface-variant">
+        <span>SCROLL</span>
+        <span id="scroll-pct" class="tabular-nums text-primary">0%</span>
+      </div>
+      <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+        <div id="scroll-bar" class="h-full bg-primary rounded-full transition-all duration-state-change" style="width: 8%;"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-30 bg-canvas/90 backdrop-blur-md border-b border-outline">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-2.5 flex items-center justify-between gap-gutter-sm">
+      <a href="index.html" class="font-mono text-mono-sm text-on-surface tracking-wide whitespace-nowrap py-1">
+        <span class="text-primary">[2026]</span>
+        <span class="sm:hidden">English Portfolio</span>
+        <span class="hidden sm:inline">English Course Portfolio · Polindra</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg font-mono text-mono-sm uppercase tracking-wider">
+        <a href="index.html#home" class="text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change" data-i18n="nav_home">HOME</a>
+        <a href="index.html#about" class="text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change" data-i18n="nav_about">ABOUT</a>
+        <a href="lessons.html" aria-current="page" class="text-primary py-1 transition-colors duration-state-change" data-i18n="nav_lessons">LESSONS</a>
+        <a href="group6.html" class="text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change" data-i18n="nav_group6">GROUP 6</a>
+        <a href="files.html" class="text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change" data-i18n="nav_files">FILES</a>
+        <a href="#contact" class="text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change" data-i18n="nav_contact">CONTACT</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <span class="font-mono text-mono-sm bg-surface-container border border-outline text-on-surface px-2.5 sm:px-3 py-1 rounded-full tabular-nums">
+          <span class="hidden sm:inline">D3TI2C · </span>2503070
+        </span>
+        <div role="group" aria-label="Language toggle" class="inline-flex items-center bg-surface-container border border-outline-strong rounded-full p-0.5 font-mono text-mono-sm">
+          <button type="button" id="lang-en" aria-pressed="true" class="min-h-[32px] px-2.5 py-0.5 rounded-full bg-primary text-on-primary transition-colors duration-state-change">EN</button>
+          <button type="button" id="lang-id" aria-pressed="false" class="min-h-[32px] px-2.5 py-0.5 rounded-full text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">ID</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- THIN SUB-HEADER METADATA LINE -->
+    <div class="border-t border-outline-variant bg-surface/80">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-1.5 flex items-center justify-between font-mono text-mono-sm text-on-surface-variant uppercase tracking-wider">
+        <span>(01) MUHAMMAD DAFFA</span>
+        <span class="hidden sm:inline text-on-surface">D3 TEKNIK INFORMATIKA · BAHASA INGGRIS</span>
+        <span>POLINDRA, ID</span>
+      </div>
+    </div>
+
+    <!-- MOBILE NAVIGATION BAR -->
+    <nav aria-label="Mobile navigation" class="md:hidden border-t border-outline-variant bg-canvas px-gutter-sm flex items-center justify-around">
+      <a href="index.html" class="min-h-[44px] flex items-center justify-center px-3 font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant hover:text-on-surface" data-i18n="nav_home">HOME</a>
+      <a href="lessons.html" aria-current="page" class="min-h-[44px] flex items-center justify-center px-3 font-mono text-mono-sm uppercase tracking-wider text-primary border-b-2 border-primary" data-i18n="nav_lessons">LESSONS</a>
+      <a href="group6.html" class="min-h-[44px] flex items-center justify-center px-3 font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant hover:text-on-surface" data-i18n="nav_group6">GROUP 6</a>
+      <a href="files.html" class="min-h-[44px] flex items-center justify-center px-3 font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant hover:text-on-surface" data-i18n="nav_files">FILES</a>
+    </nav>
+  </header>
+
+  <!-- MAIN WORKSPACE CANVAS -->
+  <main id="main-content" tabindex="-1" class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg lg:pl-24 lg:pr-10 xl:pr-60 py-10 sm:py-12 flex flex-col gap-gutter-xl">
+
+    <!-- PAGE HEADER -->
+    <section class="flex flex-col gap-gutter-md border-b border-outline pb-gutter-xl">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <span class="font-mono text-mono-sm text-primary uppercase tracking-widest">(FOLDER) · CURRICULUM &amp; SESSIONS 2–14</span>
+        <span class="font-mono text-mono-sm text-on-surface-variant">LECTURER: DIDI, M.Pd.,Gr.</span>
+      </div>
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+        <div>
+          <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface uppercase">
+            COURSE <span class="font-display italic text-primary lowercase">Lessons</span> TIMELINE
+          </h1>
+          <p id="lessons-intro" data-i18n="lessons_intro" class="text-body-lg text-on-surface-variant mt-2 max-w-2xl">
+            Structured documentation across 13 active learning sessions covering English grammar foundations, technical vocabulary, academic discussion, and IT job interviews.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-md bg-surface border border-outline rounded-md px-gutter-lg py-gutter-md self-start lg:self-auto">
+          <div class="flex flex-col">
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-i18n="total_completed">TOTAL COMPLETED</span>
+            <span class="font-headline text-headline-md text-primary tabular-nums">13 / 13</span>
+          </div>
+          <div class="w-px h-8 bg-outline" aria-hidden="true"></div>
+          <div class="flex flex-col">
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-i18n="essay_items">ESSAY ITEMS</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums">60+</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FILTER TABS + SEARCH BAR -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md pt-2">
+        <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter lessons by category">
+          <button type="button" role="tab" aria-selected="true" data-filter="all" class="filter-btn min-h-[44px] px-4 py-2 rounded-lg bg-primary text-on-primary font-mono text-mono-sm transition-colors" data-i18n="filter_all">
+            ALL SESSIONS (13)
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="grammar" class="filter-btn min-h-[44px] px-4 py-2 rounded-lg bg-surface-container border border-outline-strong text-on-surface-variant hover:text-on-surface font-mono text-mono-sm transition-colors" data-i18n="filter_grammar">
+            GRAMMAR &amp; TENSES
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="discussion" class="filter-btn min-h-[44px] px-4 py-2 rounded-lg bg-surface-container border border-outline-strong text-on-surface-variant hover:text-on-surface font-mono text-mono-sm transition-colors" data-i18n="filter_discussion">
+            DISCUSSION &amp; WRITING
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="interview" class="filter-btn min-h-[44px] px-4 py-2 rounded-lg bg-surface-container border border-outline-strong text-on-surface-variant hover:text-on-surface font-mono text-mono-sm transition-colors" data-i18n="filter_interview">
+            IT INTERVIEW
+          </button>
+        </div>
+
+        <div class="w-full md:w-64 flex flex-col gap-1">
+          <label for="lesson-search" class="font-mono text-mono-sm text-on-surface-variant uppercase" data-i18n="search_label">Search topic or session</label>
+          <input id="lesson-search" type="search" placeholder="e.g. tenses, STAR, Group 6" data-i18n-placeholder="search_placeholder" class="min-h-[44px] w-full rounded-lg bg-surface border border-outline-strong text-on-surface placeholder:text-on-surface-variant font-mono text-mono-sm px-3 py-2 focus:border-primary focus:ring-0">
+        </div>
+      </div>
+
+      <p id="results-count" aria-live="polite" class="font-mono text-mono-sm text-on-surface-variant">
+        Showing 8 module groups (Sessions 2–14)
+      </p>
+    </section>
+
+    <!-- SESSIONS GRID -->
+    <section aria-label="Session modules" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+
+      <article data-category="grammar" class="lesson-card bg-surface border border-outline hover:border-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-primary">SESSION 02 · GRAMMAR</span>
+            <span class="font-mono text-mono-sm px-2.5 py-0.5 rounded-sm bg-pill-blue text-on-pill-blue tabular-nums">95%</span>
+          </div>
+          <h2 class="font-headline text-title-lg text-on-surface">Parts of Speech &amp; Sentence Patterns</h2>
+          <p class="text-body-md text-on-surface-variant">Identifying nouns, verbs, modifiers, and basic S-V-O structures in technical software documentation.</p>
+        </div>
+        <div class="pt-3 border-t border-outline flex items-center justify-between font-mono text-mono-sm text-on-surface-variant">
+          <a href="files.html?doc=2" class="text-primary hover:underline">SESSIONS 2–7 DOCX ↗</a>
+          <span class="text-on-surface">VERIFIED</span>
+        </div>
+      </article>
+
+      <article data-category="grammar" class="lesson-card bg-surface border border-outline hover:border-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-primary">SESSION 03 · GRAMMAR</span>
+            <span class="font-mono text-mono-sm px-2.5 py-0.5 rounded-sm bg-pill-blue text-on-pill-blue tabular-nums">94%</span>
+          </div>
+          <h2 class="font-headline text-title-lg text-on-surface">Simple Present &amp; Continuous Tenses</h2>
+          <p class="text-body-md text-on-surface-variant">Describing daily engineering workflows, system states, and ongoing sprint tasks accurately.</p>
+        </div>
+        <div class="pt-3 border-t border-outline flex items-center justify-between font-mono text-mono-sm text-on-surface-variant">
+          <a href="files.html?doc=2" class="text-primary hover:underline">SESSIONS 2–7 DOCX ↗</a>
+          <span class="text-on-surface">VERIFIED</span>
+        </div>
+      </article>
+
+      <article data-category="grammar" class="lesson-card bg-surface border border-outline hover:border-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-primary">SESSION 04 · GRAMMAR</span>
+            <span class="font-mono text-mono-sm px-2.5 py-0.5 rounded-sm bg-pill-blue text-on-pill-blue tabular-nums">96%</span>
+          </div>
+          <h2 class="font-headline text-title-lg text-on-surface">Past Simple &amp; Present Perfect</h2>
+          <p class="text-body-md text-on-surface-variant">Narrating completed coding projects, bug fixes, and prior internship experiences.</p>
+        </div>
+        <div class="pt-3 border-t border-outline flex items-center justify-between font-mono text-mono-sm text-on-surface-variant">
+          <a href="files.html?doc=2" class="text-primary hover:underline">SESSIONS 2–7 DOCX ↗</a>
+          <span class="text-on-surface">VERIFIED</span>
+        </div>
+      </article>
+
+      <article data-category="grammar" class="lesson-card bg-surface border border-outline hover:border-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-primary">SESSION 05–06 · GRAMMAR</span>
+            <span class="font-mono text-mono-sm px-2.5 py-0.5 rounded-sm bg-pill-blue text-on-pill-blue tabular-nums">93%</span>
+          </div>
+          <h2 class="font-headline text-title-lg text-on-surface">Passive Voice &amp; Modal Auxiliaries</h2>
+          <p class="text-body-md text-on-surface-variant">Writing objective system architecture notes and polite technical recommendations.</p>
+        </div>
+        <div class="pt-3 border-t border-outline flex items-center justify-between font-mono text-mono-sm text-on-surface-variant">
+          <a href="files.html?doc=2" class="text-primary hover:underline">SESSIONS 2–7 DOCX ↗</a>
+          <span class="text-on-surface">VERIFIED</span>
+        </div>
+      </article>
+
+      <article data-category="discussion" class="lesson-card bg-surface border border-outline hover:border-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-primary">SESSION 07–09 · WRITING</span>
+            <span class="font-mono text-mono-sm px-2.5 py-0.5 rounded-sm bg-primary-container text-primary tabular-nums">91%</span>
+          </div>
+          <h2 class="font-headline text-title-lg text-on-surface">Academic Paragraph &amp; Reading Comprehension</h2>
+          <p class="text-body-md text-on-surface-variant">Synthesizing IT journal abstracts, topic sentences, and structured essay arguments.</p>
+        </div>
+        <div class="pt-3 border-t border-outline flex items-center justify-between font-mono text-mono-sm text-on-surface-variant">
+          <a href="files.html?doc=3" class="text-primary hover:underline">SESSIONS 9–14 DOCX ↗</a>
+          <span class="text-on-surface">VERIFIED</span>
+        </div>
+      </article>
+
+      <article data-category="discussion" class="lesson-card bg-surface border border-outline hover:border-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-primary">SESSION 10–11 · DISCUSSION</span>
+            <span class="font-mono text-mono-sm px-2.5 py-0.5 rounded-sm bg-primary-container text-primary tabular-nums">92%</span>
+          </div>
+          <h2 class="font-headline text-title-lg text-on-surface">Group Discussion &amp; Opinion Framing</h2>
+          <p class="text-body-md text-on-surface-variant">Agreeing, disagreeing diplomatically, and moderating academic tech debates with Group 6.</p>
+        </div>
+        <div class="pt-3 border-t border-outline flex items-center justify-between font-mono text-mono-sm text-on-surface-variant">
+          <a href="files.html?doc=0" class="text-primary hover:underline">GROUP 6 PAPER PDF ↗</a>
+          <span class="text-on-surface">VERIFIED</span>
+        </div>
+      </article>
+
+      <article data-category="interview" class="lesson-card bg-surface border border-outline hover:border-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-primary">SESSION 12–13 · INTERVIEW</span>
+            <span class="font-mono text-mono-sm px-2.5 py-0.5 rounded-sm bg-pill-red text-on-pill-red tabular-nums">94%</span>
+          </div>
+          <h2 class="font-headline text-title-lg text-on-surface">IT Technical Interview Simulation</h2>
+          <p class="text-body-md text-on-surface-variant">Answering behavioral and technical software engineering questions using the STAR method.</p>
+        </div>
+        <div class="pt-3 border-t border-outline flex items-center justify-between font-mono text-mono-sm text-on-surface-variant">
+          <a href="group6.html" class="text-primary hover:underline">OPEN Q&amp;A SIMULATOR ↗</a>
+          <span class="text-on-surface">VERIFIED</span>
+        </div>
+      </article>
+
+      <article data-category="interview" class="lesson-card bg-surface border border-outline hover:border-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-primary">SESSION 14 · PRESENTATION</span>
+            <span class="font-mono text-mono-sm px-2.5 py-0.5 rounded-sm bg-pill-red text-on-pill-red tabular-nums">90%</span>
+          </div>
+          <h2 class="font-headline text-title-lg text-on-surface">Final Group Presentation &amp; Q&amp;A</h2>
+          <p class="text-body-md text-on-surface-variant">Delivering live English slides with Delon Nurjati (2503109) and handling audience questions.</p>
+        </div>
+        <div class="pt-3 border-t border-outline flex items-center justify-between font-mono text-mono-sm text-on-surface-variant">
+          <a href="files.html?doc=1" class="text-primary hover:underline">GROUP 6 SLIDES PDF ↗</a>
+          <span class="text-on-surface">VERIFIED</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- EMPTY STATE WHEN SEARCH + FILTER HAS ZERO MATCHES (R-27) -->
+    <div id="lessons-empty" hidden class="bg-surface border border-outline rounded-lg p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+      <span class="material-symbols-outlined text-4xl text-primary" aria-hidden="true">search_off</span>
+      <div>
+        <h2 class="font-headline text-title-lg text-on-surface" data-i18n="empty_title">No matching session modules</h2>
+        <p class="text-body-md text-on-surface-variant mt-1" data-i18n="empty_desc">Try clearing the search query or switching back to all 13 sessions.</p>
+      </div>
+      <button type="button" id="reset-filters-btn" class="min-h-[44px] px-5 py-2 rounded-lg bg-primary text-on-primary font-mono text-mono-sm hover:bg-on-primary-container transition-colors" data-i18n="empty_reset">
+        RESET FILTERS
+      </button>
+    </div>
+
+    <!-- CONTACT / EXPORT FOOTER -->
+    <footer id="contact" class="pt-12 pb-8 border-t border-outline flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+      <div>
+        <p class="font-mono text-mono-sm text-primary uppercase">CONTACT (EXPORT) · POLITEKNIK NEGERI INDRAMAYU</p>
+        <p class="text-body-md text-on-surface-variant mt-1">
+          Muhammad Daffa Hilmi Yudhistiro (2503070) · D3 Teknik Informatika · Class D3TI2C
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-sm font-mono text-mono-sm text-on-surface-variant">
+        <a href="index.html" class="hover:text-primary transition-colors">HOME</a>
+        <span aria-hidden="true">·</span>
+        <a href="group6.html" class="hover:text-primary transition-colors">GROUP 6</a>
+        <span aria-hidden="true">·</span>
+        <a href="files.html" class="hover:text-primary transition-colors">FILES</a>
+        <span aria-hidden="true">·</span>
+        <span class="text-on-surface">2026</span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const cards = document.querySelectorAll(".lesson-card");
+      const searchInput = document.getElementById("lesson-search");
+      const emptyState = document.getElementById("lessons-empty");
+      const countEl = document.getElementById("results-count");
+      const resetBtn = document.getElementById("reset-filters-btn");
+
+      let activeCategory = "all";
+
+      const dict = {
+        en: {
+          skip: "Skip to main content",
+          nav_home: "HOME",
+          nav_about: "ABOUT",
+          nav_lessons: "LESSONS",
+          nav_group6: "GROUP 6",
+          nav_files: "FILES",
+          nav_contact: "CONTACT",
+          lessons_intro: "Structured documentation across 13 active learning sessions covering English grammar foundations, technical vocabulary, academic discussion, and IT job interviews.",
+          total_completed: "TOTAL COMPLETED",
+          essay_items: "ESSAY ITEMS",
+          filter_all: "ALL SESSIONS (13)",
+          filter_grammar: "GRAMMAR & TENSES",
+          filter_discussion: "DISCUSSION & WRITING",
+          filter_interview: "IT INTERVIEW",
+          search_label: "Search topic or session",
+          search_placeholder: "e.g. tenses, STAR, Group 6",
+          empty_title: "No matching session modules",
+          empty_desc: "Try clearing the search query or switching back to all 13 sessions.",
+          empty_reset: "RESET FILTERS"
+        },
+        id: {
+          skip: "Langsung ke konten utama",
+          nav_home: "BERANDA",
+          nav_about: "TENTANG",
+          nav_lessons: "MATERI",
+          nav_group6: "KELOMPOK 6",
+          nav_files: "BERKAS",
+          nav_contact: "KONTAK",
+          lessons_intro: "Dokumentasi terstruktur selama 13 pertemuan aktif yang mencakup dasar tata bahasa Inggris, kosakata teknis, diskusi akademik, dan simulasi wawancara kerja IT.",
+          total_completed: "TOTAL SELESAI",
+          essay_items: "SOAL ESAI",
+          filter_all: "SEMUA SESI (13)",
+          filter_grammar: "TATA BAHASA & TENSES",
+          filter_discussion: "DISKUSI & MENULIS",
+          filter_interview: "WAWANCARA IT",
+          search_label: "Cari topik atau sesi",
+          search_placeholder: "mis. tenses, STAR, Group 6",
+          empty_title: "Tidak ada modul pertemuan yang cocok",
+          empty_desc: "Coba hapus kata kunci pencarian atau kembali ke semua 13 pertemuan.",
+          empty_reset: "ATUR ULANG FILTER"
+        }
+      };
+
+      function applyFilters() {
+        const query = (searchInput.value || "").trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const catMatch = activeCategory === "all" || card.getAttribute("data-category") === activeCategory;
+          const textMatch = !query || card.textContent.toLowerCase().includes(query);
+          const show = catMatch && textMatch;
+          card.hidden = !show;
+          if (show) visibleCount += 1;
+        });
+
+        emptyState.hidden = visibleCount > 0;
+        const isId = globalThis.PortfolioUI.getLanguage() === "id";
+        countEl.textContent = isId
+          ? `Menampilkan ${visibleCount} kelompok modul (Pertemuan 2–14)`
+          : `Showing ${visibleCount} module groups (Sessions 2–14)`;
+      }
+
+      function setCategory(cat) {
+        activeCategory = ["all", "grammar", "discussion", "interview"].includes(cat) ? cat : "all";
+        filterBtns.forEach((b) => {
+          const isMatch = b.getAttribute("data-filter") === activeCategory;
+          b.setAttribute("aria-selected", String(isMatch));
+          b.classList.toggle("bg-primary", isMatch);
+          b.classList.toggle("text-on-primary", isMatch);
+          b.classList.toggle("bg-surface-container", !isMatch);
+          b.classList.toggle("border", !isMatch);
+          b.classList.toggle("border-outline-strong", !isMatch);
+          b.classList.toggle("text-on-surface-variant", !isMatch);
+        });
+        applyFilters();
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => setCategory(btn.getAttribute("data-filter")));
+      });
+
+      searchInput.addEventListener("input", applyFilters);
+      resetBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        setCategory("all");
+      });
+
+      document.addEventListener("DOMContentLoaded", () => {
+        globalThis.PortfolioUI.initLanguage(dict, applyFilters);
+        const params = new URLSearchParams(window.location.search);
+        const initialFilter = params.get("filter") || "all";
+        setCategory(initialFilter);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group 6: Discussion &amp; Interview | Muhammad Daffa | Polindra 2026</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/app.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,600;1,600;1,700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="canvas-grid text-on-surface font-body min-h-screen antialiased selection:bg-primary selection:text-on-primary">
+  <a href="#main-content" class="skip-link" data-i18n="skip">Skip to main content</a>
+
+  <!-- LEFT FLOATING WORKSPACE TOOLBAR DOCK -->
+  <aside aria-label="Workspace tools" class="hidden lg:flex fixed left-4 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-gutter-sm bg-surface border border-outline rounded-2xl py-3 px-2 shadow-lg shadow-black/40">
+    <a href="index.html" aria-label="Home frame" title="Home (index.html)" class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+    </a>
+    <a href="lessons.html" aria-label="Lessons timeline" title="Lessons (lessons.html)" class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">layers</span>
+    </a>
+    <a href="group6.html" aria-current="page" aria-label="Group 6 case study" title="Group 6 (group6.html)" class="w-10 h-10 rounded-lg flex items-center justify-center bg-primary text-on-primary transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">polyline</span>
+    </a>
+    <a href="files.html" aria-label="Coursework files" title="Files Archive (files.html)" class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">description</span>
+    </a>
+
+    <div class="w-6 h-px bg-outline my-1" aria-hidden="true"></div>
+
+    <button type="button" id="dock-grid-toggle" aria-label="Toggle canvas grid" aria-pressed="true" title="Toggle Canvas Grid (G)" class="w-10 h-10 rounded-lg flex items-center justify-center bg-primary text-on-primary transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">grid_on</span>
+    </button>
+    <button type="button" id="dock-focus-toggle" aria-label="Toggle focus reading mode" aria-pressed="false" title="Focus Mode: Hide Layers Panel (F)" class="hidden xl:flex w-10 h-10 rounded-lg items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">center_focus_strong</span>
+    </button>
+    <button type="button" id="dock-top-btn" aria-label="Scroll to top" title="Back to top" class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_upward</span>
+    </button>
+  </aside>
+
+  <!-- RIGHT FLOATING LAYERS INSPECTOR PANEL -->
+  <aside id="layers-inspector" aria-label="Layers panel" class="hidden xl:flex fixed right-4 top-1/2 -translate-y-1/2 z-40 w-52 flex-col bg-surface border border-outline rounded-md p-3 gap-2 shadow-lg shadow-black/40">
+    <div class="flex items-center justify-between border-b border-outline pb-2">
+      <span class="font-mono text-mono-sm text-on-surface uppercase tracking-wider">LAYERS</span>
+      <span class="font-mono text-mono-sm text-on-surface-variant">100%</span>
+    </div>
+
+    <nav aria-label="Canvas layers" class="flex flex-col gap-1">
+      <a href="index.html#home" class="flex items-center gap-2 px-2 py-1.5 rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-label-sm" aria-hidden="true">tag</span>
+        <span>Home (Frame)</span>
+      </a>
+      <a href="index.html#about" class="flex items-center gap-2 px-2 py-1.5 rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-label-sm" aria-hidden="true">layers</span>
+        <span>About (Layer)</span>
+      </a>
+      <a href="lessons.html" class="flex items-center gap-2 px-2 py-1.5 rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-label-sm" aria-hidden="true">folder</span>
+        <span>Lessons (Folder)</span>
+      </a>
+      <a href="group6.html" aria-current="page" class="flex items-center gap-2 px-2 py-1.5 rounded border border-primary bg-primary-container/40 text-on-surface font-mono text-mono-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-label-sm text-primary" aria-hidden="true">polyline</span>
+        <span>Group 6 (Vector)</span>
+      </a>
+      <a href="files.html" class="flex items-center gap-2 px-2 py-1.5 rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-label-sm" aria-hidden="true">description</span>
+        <span>Files (Document)</span>
+      </a>
+      <a href="#contact" class="flex items-center gap-2 px-2 py-1.5 rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-label-sm" aria-hidden="true">ios_share</span>
+        <span>Contact (Export)</span>
+      </a>
+    </nav>
+
+    <div class="pt-2 border-t border-outline flex flex-col gap-1.5">
+      <div class="flex items-center justify-between font-mono text-mono-sm text-on-surface-variant">
+        <span>SCROLL</span>
+        <span id="scroll-pct" class="tabular-nums text-primary">0%</span>
+      </div>
+      <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+        <div id="scroll-bar" class="h-full bg-primary rounded-full transition-all duration-state-change" style="width: 8%;"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-30 bg-canvas/90 backdrop-blur-md border-b border-outline">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-2.5 flex items-center justify-between gap-gutter-sm">
+      <a href="index.html" class="font-mono text-mono-sm text-on-surface tracking-wide whitespace-nowrap py-1">
+        <span class="text-primary">[2026]</span>
+        <span class="sm:hidden">English Portfolio</span>
+        <span class="hidden sm:inline">English Course Portfolio · Polindra</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg font-mono text-mono-sm uppercase tracking-wider">
+        <a href="index.html#home" class="text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change" data-i18n="nav_home">HOME</a>
+        <a href="index.html#about" class="text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change" data-i18n="nav_about">ABOUT</a>
+        <a href="lessons.html" class="text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change" data-i18n="nav_lessons">LESSONS</a>
+        <a href="group6.html" aria-current="page" class="text-primary py-1 transition-colors duration-state-change" data-i18n="nav_group6">GROUP 6</a>
+        <a href="files.html" class="text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change" data-i18n="nav_files">FILES</a>
+        <a href="#contact" class="text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change" data-i18n="nav_contact">CONTACT</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <span class="font-mono text-mono-sm bg-surface-container border border-outline text-on-surface px-2.5 sm:px-3 py-1 rounded-full tabular-nums">
+          <span class="hidden sm:inline">D3TI2C · </span>2503070
+        </span>
+        <div role="group" aria-label="Language toggle" class="inline-flex items-center bg-surface-container border border-outline-strong rounded-full p-0.5 font-mono text-mono-sm">
+          <button type="button" id="lang-en" aria-pressed="true" class="min-h-[32px] px-2.5 py-0.5 rounded-full bg-primary text-on-primary transition-colors duration-state-change">EN</button>
+          <button type="button" id="lang-id" aria-pressed="false" class="min-h-[32px] px-2.5 py-0.5 rounded-full text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">ID</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- THIN SUB-HEADER METADATA LINE -->
+    <div class="border-t border-outline-variant bg-surface/80">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-1.5 flex items-center justify-between font-mono text-mono-sm text-on-surface-variant uppercase tracking-wider">
+        <span>(01) MUHAMMAD DAFFA</span>
+        <span class="hidden sm:inline text-on-surface">D3 TEKNIK INFORMATIKA · BAHASA INGGRIS</span>
+        <span>POLINDRA, ID</span>
+      </div>
+    </div>
+
+    <!-- MOBILE NAVIGATION BAR -->
+    <nav aria-label="Mobile navigation" class="md:hidden border-t border-outline-variant bg-canvas px-gutter-sm flex items-center justify-around">
+      <a href="index.html" class="min-h-[44px] flex items-center justify-center px-3 font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant hover:text-on-surface" data-i18n="nav_home">HOME</a>
+      <a href="lessons.html" class="min-h-[44px] flex items-center justify-center px-3 font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant hover:text-on-surface" data-i18n="nav_lessons">LESSONS</a>
+      <a href="group6.html" aria-current="page" class="min-h-[44px] flex items-center justify-center px-3 font-mono text-mono-sm uppercase tracking-wider text-primary border-b-2 border-primary" data-i18n="nav_group6">GROUP 6</a>
+      <a href="files.html" class="min-h-[44px] flex items-center justify-center px-3 font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant hover:text-on-surface" data-i18n="nav_files">FILES</a>
+    </nav>
+  </header>
+
+  <!-- MAIN WORKSPACE CANVAS -->
+  <main id="main-content" tabindex="-1" class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg lg:pl-24 lg:pr-10 xl:pr-60 py-10 sm:py-12 flex flex-col gap-gutter-xl">
+
+    <!-- CASE STUDY HERO -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center border-b border-outline pb-gutter-xl">
+      <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+        <span class="font-mono text-mono-sm text-primary uppercase tracking-widest">(VECTOR) · COLLABORATIVE CASE STUDY</span>
+        <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface uppercase">
+          GROUP 6: <span class="font-display italic text-primary lowercase">Discussion</span> &amp; IT INTERVIEW
+        </h1>
+        <p data-i18n="group6_intro" class="text-body-lg text-on-surface-variant">
+          A two-part academic deliverable combining structured English group discussion methodology with simulated technical job interviews for Informatics Engineering graduates.
+        </p>
+        <div class="flex flex-wrap items-center gap-gutter-sm pt-2">
+          <a href="files.html?doc=0" class="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-pill-blue text-on-pill-blue font-label text-label-sm hover:opacity-90 transition-opacity">
+            Read Paper PDF ↗
+          </a>
+          <a href="files.html?doc=1" class="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-pill-red text-on-pill-red font-label text-label-sm hover:opacity-90 transition-opacity">
+            View Slide Deck ↗
+          </a>
+          <span class="px-3 py-2 rounded-lg bg-surface-container border border-outline text-on-surface font-mono text-mono-sm">Class D3TI2C</span>
+        </div>
+      </div>
+
+      <!-- TEAM ROSTER CARD -->
+      <div class="lg:col-span-5 bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-outline pb-3">
+          <span class="font-mono text-mono-sm text-primary uppercase">GROUP 6 MEMBERS</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant">POLINDRA 2026</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <img src="assets/profile.png" width="48" height="48" alt="Muhammad Daffa Hilmi Yudhistiro" class="w-12 h-12 rounded-full object-cover object-top bg-surface-container border border-primary/50 shrink-0">
+          <div>
+            <p class="font-headline text-title-lg text-on-surface">Muhammad Daffa H. Y.</p>
+            <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums">NIM 2503070 · Presenter &amp; Author</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md pt-3 border-t border-outline">
+          <div aria-hidden="true" class="w-12 h-12 rounded-full bg-surface-container border border-outline flex items-center justify-center font-mono text-title-lg text-primary shrink-0">DN</div>
+          <div>
+            <p class="font-headline text-title-lg text-on-surface">Delon Nurjati</p>
+            <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums">NIM 2503109 · Co-Presenter &amp; Author</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISCUSSION FRAMEWORK WITH COPYABLE PHRASES -->
+    <section class="flex flex-col gap-gutter-lg">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="font-mono text-mono-md text-on-surface uppercase tracking-widest" data-i18n="part1_heading">PART 01 · ACADEMIC DISCUSSION PHRASES</h2>
+        <span class="font-mono text-mono-sm text-on-surface-variant">MAKALAH PDF · SECTION 2</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+        <article class="bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-headline text-headline-md text-primary tabular-nums">01</span>
+            <h3 class="font-headline text-title-lg text-on-surface">Opening &amp; Framing</h3>
+            <p class="text-body-md text-on-surface-variant">Introducing the technical topic clearly, defining scope, and inviting balanced viewpoints from peers.</p>
+            <blockquote class="mt-2 p-3 rounded bg-surface-container border border-outline font-mono text-mono-sm text-on-surface">
+              "Today we are evaluating REST vs. GraphQL for student portals. Let's hear everyone's perspective."
+            </blockquote>
+          </div>
+          <button type="button" data-copy='"Today we are evaluating REST vs. GraphQL for student portals. Let&apos;s hear everyone&apos;s perspective."' class="copy-phrase-btn min-h-[44px] w-full px-3 py-2 rounded-lg border border-outline-strong text-on-surface-variant hover:text-primary hover:border-primary font-mono text-mono-sm transition-colors">
+            COPY PHRASE
+          </button>
+        </article>
+
+        <article class="bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-headline text-headline-md text-primary tabular-nums">02</span>
+            <h3 class="font-headline text-title-lg text-on-surface">Constructive Turn-Taking</h3>
+            <p class="text-body-md text-on-surface-variant">Using polite academic phrases for agreement, clarification, and evidence-backed counterarguments.</p>
+            <blockquote class="mt-2 p-3 rounded bg-surface-container border border-outline font-mono text-mono-sm text-on-surface">
+              "I see your point on flexibility; however, caching REST endpoints reduces server overhead."
+            </blockquote>
+          </div>
+          <button type="button" data-copy='"I see your point on flexibility; however, caching REST endpoints reduces server overhead."' class="copy-phrase-btn min-h-[44px] w-full px-3 py-2 rounded-lg border border-outline-strong text-on-surface-variant hover:text-primary hover:border-primary font-mono text-mono-sm transition-colors">
+            COPY PHRASE
+          </button>
+        </article>
+
+        <article class="bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-headline text-headline-md text-primary tabular-nums">03</span>
+            <h3 class="font-headline text-title-lg text-on-surface">Synthesis &amp; Closing</h3>
+            <p class="text-body-md text-on-surface-variant">Summarizing consensus points and actionable conclusions concisely before Q&amp;A.</p>
+            <blockquote class="mt-2 p-3 rounded bg-surface-container border border-outline font-mono text-mono-sm text-on-surface">
+              "To summarize our consensus, REST fits simple CRUD modules while GraphQL suits nested dashboards."
+            </blockquote>
+          </div>
+          <button type="button" data-copy='"To summarize our consensus, REST fits simple CRUD modules while GraphQL suits nested dashboards."' class="copy-phrase-btn min-h-[44px] w-full px-3 py-2 rounded-lg border border-outline-strong text-on-surface-variant hover:text-primary hover:border-primary font-mono text-mono-sm transition-colors">
+            COPY PHRASE
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE IT INTERVIEW Q&A SIMULATOR -->
+    <section class="bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-lg">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline pb-4">
+        <div>
+          <span class="font-mono text-mono-sm text-primary uppercase">PART 02 · INTERACTIVE PRACTICE</span>
+          <h2 class="font-headline text-headline-md text-on-surface mt-1" data-i18n="part2_heading">IT Interview Q&amp;A Simulator</h2>
+        </div>
+        <span class="font-mono text-mono-sm text-on-surface-variant" data-i18n="part2_hint">SELECT A QUESTION TO INSPECT MODEL ANSWER</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-sm" role="group" aria-label="Interview questions">
+          <button type="button" data-q="0" aria-pressed="true" class="qa-btn min-h-[44px] text-left p-gutter-md rounded-lg border border-primary bg-primary-container/40 text-on-surface font-body text-body-md transition-colors">
+            Q1. Tell me about yourself as an Informatics Engineering student.
+          </button>
+          <button type="button" data-q="1" aria-pressed="false" class="qa-btn min-h-[44px] text-left p-gutter-md rounded-lg border border-outline-strong bg-surface-container text-on-surface-variant hover:text-on-surface font-body text-body-md transition-colors">
+            Q2. Describe a technical challenge you solved in a team project.
+          </button>
+          <button type="button" data-q="2" aria-pressed="false" class="qa-btn min-h-[44px] text-left p-gutter-md rounded-lg border border-outline-strong bg-surface-container text-on-surface-variant hover:text-on-surface font-body text-body-md transition-colors">
+            Q3. How do you explain complex code to non-technical stakeholders?
+          </button>
+        </div>
+
+        <div class="lg:col-span-7 bg-surface-container border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md" aria-live="polite">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="qa-tag" class="font-mono text-mono-sm text-primary uppercase">MODEL RESPONSE · INTRODUCTION</span>
+            <button type="button" id="copy-qa-btn" class="min-h-[36px] px-3 py-1 rounded-lg border border-outline-strong font-mono text-mono-sm text-on-surface-variant hover:text-primary hover:border-primary transition-colors">
+              COPY ANSWER
+            </button>
+          </div>
+          <p id="qa-answer" class="text-body-lg text-on-surface leading-relaxed">
+            "I am Muhammad Daffa Hilmi Yudhistiro, a D3 Informatics Engineering student at Politeknik Negeri Indramayu. I specialize in web development and structured problem-solving, and I enjoy translating user requirements into clean, reliable interfaces."
+          </p>
+          <div class="pt-3 border-t border-outline flex flex-wrap items-center justify-between gap-gutter-sm font-mono text-mono-sm text-on-surface-variant">
+            <span id="qa-tip">KEY FOCUS: Present Tense · Concise Introduction</span>
+            <a href="files.html?doc=1" class="text-primary hover:underline">OPEN FULL SLIDES ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / EXPORT FOOTER -->
+    <footer id="contact" class="pt-12 pb-8 border-t border-outline flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+      <div>
+        <p class="font-mono text-mono-sm text-primary uppercase">CONTACT (EXPORT) · POLITEKNIK NEGERI INDRAMAYU</p>
+        <p class="text-body-md text-on-surface-variant mt-1">
+          Muhammad Daffa Hilmi Yudhistiro (2503070) · D3 Teknik Informatika · Class D3TI2C
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-sm font-mono text-mono-sm text-on-surface-variant">
+        <a href="index.html" class="hover:text-primary transition-colors">HOME</a>
+        <span aria-hidden="true">·</span>
+        <a href="lessons.html" class="hover:text-primary transition-colors">LESSONS</a>
+        <span aria-hidden="true">·</span>
+        <a href="files.html" class="hover:text-primary transition-colors">FILES</a>
+        <span aria-hidden="true">·</span>
+        <span class="text-on-surface">2026</span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const qaData = [
+        {
+          tag: "MODEL RESPONSE · INTRODUCTION",
+          answer: "\"I am Muhammad Daffa Hilmi Yudhistiro, a D3 Informatics Engineering student at Politeknik Negeri Indramayu. I specialize in web development and structured problem-solving, and I enjoy translating user requirements into clean, reliable interfaces.\"",
+          tip: "KEY FOCUS: Present Tense · Concise Introduction"
+        },
+        {
+          tag: "MODEL RESPONSE · STAR METHOD",
+          answer: "\"During our semester web project, our team faced an API latency bottleneck. I profiled the queries, introduced response caching, and documented the fix, reducing page load time by 40% before our final demo.\"",
+          tip: "KEY FOCUS: Past Simple · Quantified Result"
+        },
+        {
+          tag: "MODEL RESPONSE · COMMUNICATION",
+          answer: "\"I focus on user outcomes rather than implementation jargon, using visual analogies and clear step-by-step summaries so stakeholders can make fast, informed decisions.\"",
+          tip: "KEY FOCUS: Active Verbs · Audience Empathy"
+        }
+      ];
+
+      const dict = {
+        en: {
+          skip: "Skip to main content",
+          nav_home: "HOME",
+          nav_about: "ABOUT",
+          nav_lessons: "LESSONS",
+          nav_group6: "GROUP 6",
+          nav_files: "FILES",
+          nav_contact: "CONTACT",
+          group6_intro: "A two-part academic deliverable combining structured English group discussion methodology with simulated technical job interviews for Informatics Engineering graduates.",
+          part1_heading: "PART 01 · ACADEMIC DISCUSSION PHRASES",
+          part2_heading: "IT Interview Q&A Simulator",
+          part2_hint: "SELECT A QUESTION TO INSPECT MODEL ANSWER"
+        },
+        id: {
+          skip: "Langsung ke konten utama",
+          nav_home: "BERANDA",
+          nav_about: "TENTANG",
+          nav_lessons: "MATERI",
+          nav_group6: "KELOMPOK 6",
+          nav_files: "BERKAS",
+          nav_contact: "KONTAK",
+          group6_intro: "Studi kasus kolaboratif Kelompok 6 yang menggabungkan metodologi diskusi akademik berbahasa Inggris dan simulasi wawancara kerja teknis untuk mahasiswa Teknik Informatika.",
+          part1_heading: "BAGIAN 01 · FRASA DISKUSI AKADEMIK",
+          part2_heading: "Simulator Tanya-Jawab Wawancara IT",
+          part2_hint: "PILIH PERTANYAAN UNTUK MELIHAT CONTOH JAWABAN"
+        }
+      };
+
+      const btns = document.querySelectorAll(".qa-btn");
+      btns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-q"));
+          const item = qaData[idx];
+          document.getElementById("qa-tag").textContent = item.tag;
+          document.getElementById("qa-answer").textContent = item.answer;
+          document.getElementById("qa-tip").textContent = item.tip;
+
+          btns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute("aria-pressed", String(active));
+            b.classList.toggle("border-primary", active);
+            b.classList.toggle("bg-primary-container/40", active);
+            b.classList.toggle("text-on-surface", active);
+            b.classList.toggle("border-outline-strong", !active);
+            b.classList.toggle("bg-surface-container", !active);
+            b.classList.toggle("text-on-surface-variant", !active);
+          });
+        });
+      });
+
+      function copyText(text, btnEl, defaultLabel) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            globalThis.PortfolioUI.showToast("Copied to clipboard");
+            if (btnEl) {
+              btnEl.textContent = "COPIED";
+              setTimeout(() => { btnEl.textContent = defaultLabel; }, 1400);
+            }
+          }).catch(() => globalThis.PortfolioUI.showToast("Copy unavailable in this browser"));
+        } else {
+          globalThis.PortfolioUI.showToast("Copy unavailable in this browser");
+        }
+      }
+
+      document.querySelectorAll(".copy-phrase-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          copyText(btn.getAttribute("data-copy"), btn, "COPY PHRASE");
+        });
+      });
+
+      document.getElementById("copy-qa-btn").addEventListener("click", (e) => {
+        const answerText = document.getElementById("qa-answer").textContent.trim();
+        copyText(answerText, e.currentTarget, "COPY ANSWER");
+      });
+
+      document.addEventListener("DOMContentLoaded", () => {
+        globalThis.PortfolioUI.initLanguage(dict);
+      });
+    })();
+  </script>
+</body>
+</html>

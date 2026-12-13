@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Files Archive | Muhammad Daffa | Polindra 2026</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/app.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,600;1,600;1,700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="canvas-grid text-on-surface font-body min-h-screen antialiased selection:bg-primary selection:text-on-primary">
+  <a href="#main-content" class="skip-link" data-i18n="skip">Skip to main content</a>
+
+  <!-- LEFT FLOATING WORKSPACE TOOLBAR DOCK -->
+  <aside aria-label="Workspace tools" class="hidden lg:flex fixed left-4 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-gutter-sm bg-surface border border-outline rounded-2xl py-3 px-2 shadow-lg shadow-black/40">
+    <a href="index.html" aria-label="Home frame" title="Home (index.html)" class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+    </a>
+    <a href="lessons.html" aria-label="Lessons timeline" title="Lessons (lessons.html)" class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">layers</span>
+    </a>
+    <a href="group6.html" aria-label="Group 6 case study" title="Group 6 (group6.html)" class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">polyline</span>
+    </a>
+    <a href="files.html" aria-current="page" aria-label="Coursework files" title="Files Archive (files.html)" class="w-10 h-10 rounded-lg flex items-center justify-center bg-primary text-on-primary transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">description</span>
+    </a>
+
+    <div class="w-6 h-px bg-outline my-1" aria-hidden="true"></div>
+
+    <button type="button" id="dock-grid-toggle" aria-label="Toggle canvas grid" aria-pressed="true" title="Toggle Canvas Grid (G)" class="w-10 h-10 rounded-lg flex items-center justify-center bg-primary text-on-primary transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">grid_on</span>
+    </button>
+    <button type="button" id="dock-focus-toggle" aria-label="Toggle focus reading mode" aria-pressed="false" title="Focus Mode: Hide Layers Panel (F)" class="hidden xl:flex w-10 h-10 rounded-lg items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">center_focus_strong</span>
+    </button>
+    <button type="button" id="dock-top-btn" aria-label="Scroll to top" title="Back to top" class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_upward</span>
+    </button>
+  </aside>
+
+  <!-- RIGHT FLOATING LAYERS INSPECTOR PANEL -->
+  <aside id="layers-inspector" aria-label="Layers panel" class="hidden xl:flex fixed right-4 top-1/2 -translate-y-1/2 z-40 w-52 flex-col bg-surface border border-outline rounded-md p-3 gap-2 shadow-lg shadow-black/40">
+    <div class="flex items-center justify-between border-b border-outline pb-2">
+      <span class="font-mono text-mono-sm text-on-surface uppercase tracking-wider">LAYERS</span>
+      <span class="font-mono text-mono-sm text-on-surface-variant">100%</span>
+    </div>
+
+    <nav aria-label="Canvas layers" class="flex flex-col gap-1">
+      <a href="index.html#home" class="flex items-center gap-2 px-2 py-1.5 rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-label-sm" aria-hidden="true">tag</span>
+        <span>Home (Frame)</span>
+      </a>
+      <a href="index.html#about" class="flex items-center gap-2 px-2 py-1.5 rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-label-sm" aria-hidden="true">layers</span>
+        <span>About (Layer)</span>
+      </a>
+      <a href="lessons.html" class="flex items-center gap-2 px-2 py-1.5 rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-label-sm" aria-hidden="true">folder</span>
+        <span>Lessons (Folder)</span>
+      </a>
+      <a href="group6.html" class="flex items-center gap-2 px-2 py-1.5 rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-label-sm" aria-hidden="true">polyline</span>
+        <span>Group 6 (Vector)</span>
+      </a>
+      <a href="files.html" aria-current="page" class="flex items-center gap-2 px-2 py-1.5 rounded border border-primary bg-primary-container/40 text-on-surface font-mono text-mono-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-label-sm text-primary" aria-hidden="true">description</span>
+        <span>Files (Document)</span>
+      </a>
+      <a href="#contact" class="flex items-center gap-2 px-2 py-1.5 rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-label-sm" aria-hidden="true">ios_share</span>
+        <span>Contact (Export)</span>
+      </a>
+    </nav>
+
+    <div class="pt-2 border-t border-outline flex flex-col gap-1.5">
+      <div class="flex items-center justify-between font-mono text-mono-sm text-on-surface-variant">
+        <span>SCROLL</span>
+        <span id="scroll-pct" class="tabular-nums text-primary">0%</span>
+      </div>
+      <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+        <div id="scroll-bar" class="h-full bg-primary rounded-full transition-all duration-state-change" style="width: 8%;"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-30 bg-canvas/90 backdrop-blur-md border-b border-outline">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-2.5 flex items-center justify-between gap-gutter-sm">
+      <a href="index.html" class="font-mono text-mono-sm text-on-surface tracking-wide whitespace-nowrap py-1">
+        <span class="text-primary">[2026]</span>
+        <span class="sm:hidden">English Portfolio</span>
+        <span class="hidden sm:inline">English Course Portfolio · Polindra</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg font-mono text-mono-sm uppercase tracking-wider">
+        <a href="index.html#home" class="text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change" data-i18n="nav_home">HOME</a>
+        <a href="index.html#about" class="text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change" data-i18n="nav_about">ABOUT</a>
+        <a href="lessons.html" class="text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change" data-i18n="nav_lessons">LESSONS</a>
+        <a href="group6.html" class="text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change" data-i18n="nav_group6">GROUP 6</a>
+        <a href="files.html" aria-current="page" class="text-primary py-1 transition-colors duration-state-change" data-i18n="nav_files">FILES</a>
+        <a href="#contact" class="text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change" data-i18n="nav_contact">CONTACT</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <span class="font-mono text-mono-sm bg-surface-container border border-outline text-on-surface px-2.5 sm:px-3 py-1 rounded-full tabular-nums">
+          <span class="hidden sm:inline">D3TI2C · </span>2503070
+        </span>
+        <div role="group" aria-label="Language toggle" class="inline-flex items-center bg-surface-container border border-outline-strong rounded-full p-0.5 font-mono text-mono-sm">
+          <button type="button" id="lang-en" aria-pressed="true" class="min-h-[32px] px-2.5 py-0.5 rounded-full bg-primary text-on-primary transition-colors duration-state-change">EN</button>
+          <button type="button" id="lang-id" aria-pressed="false" class="min-h-[32px] px-2.5 py-0.5 rounded-full text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">ID</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- THIN SUB-HEADER METADATA LINE -->
+    <div class="border-t border-outline-variant bg-surface/80">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-1.5 flex items-center justify-between font-mono text-mono-sm text-on-surface-variant uppercase tracking-wider">
+        <span>(01) MUHAMMAD DAFFA</span>
+        <span class="hidden sm:inline text-on-surface">D3 TEKNIK INFORMATIKA · BAHASA INGGRIS</span>
+        <span>POLINDRA, ID</span>
+      </div>
+    </div>
+
+    <!-- MOBILE NAVIGATION BAR -->
+    <nav aria-label="Mobile navigation" class="md:hidden border-t border-outline-variant bg-canvas px-gutter-sm flex items-center justify-around">
+      <a href="index.html" class="min-h-[44px] flex items-center justify-center px-3 font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant hover:text-on-surface" data-i18n="nav_home">HOME</a>
+      <a href="lessons.html" class="min-h-[44px] flex items-center justify-center px-3 font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant hover:text-on-surface" data-i18n="nav_lessons">LESSONS</a>
+      <a href="group6.html" class="min-h-[44px] flex items-center justify-center px-3 font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant hover:text-on-surface" data-i18n="nav_group6">GROUP 6</a>
+      <a href="files.html" aria-current="page" class="min-h-[44px] flex items-center justify-center px-3 font-mono text-mono-sm uppercase tracking-wider text-primary border-b-2 border-primary" data-i18n="nav_files">FILES</a>
+    </nav>
+  </header>
+
+  <!-- MAIN WORKSPACE CANVAS -->
+  <main id="main-content" tabindex="-1" class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg lg:pl-24 lg:pr-10 xl:pr-60 py-10 sm:py-12 flex flex-col gap-gutter-xl">
+
+    <!-- PAGE HEADER -->
+    <section class="flex flex-col gap-gutter-sm border-b border-outline pb-gutter-lg">
+      <span class="font-mono text-mono-sm text-primary uppercase tracking-widest">(DOCUMENT) · COURSEWORK ARCHIVE INSPECTOR</span>
+      <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface uppercase">
+        COURSEWORK <span class="font-display italic text-primary lowercase">Files</span> &amp; READER
+      </h1>
+      <p data-i18n="files_intro" class="text-body-lg text-on-surface-variant max-w-2xl">
+        Select any of the 4 verified English course submissions on the left to inspect its table of contents, preview PDFs inline, or download the file.
+      </p>
+    </section>
+
+    <!-- SPLIT-PANE FILE INSPECTOR -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- LEFT PANE: 4 FILES LIST -->
+      <div id="files-listbox" class="lg:col-span-5 flex flex-col gap-gutter-sm" role="listbox" aria-label="Coursework files">
+        <button type="button" role="option" aria-selected="true" data-file="0" class="archive-item min-h-[44px] text-left bg-surface border border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
+          <div class="flex items-center justify-between w-full">
+            <span class="font-mono text-mono-sm text-primary">01 · PDF PAPER</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">255 KB</span>
+          </div>
+          <span class="font-headline text-title-lg text-on-surface">Group 6 Academic Paper</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant break-all">Makalah_Discussion_and_Interview_Practice_Group_6.pdf</span>
+        </button>
+
+        <button type="button" role="option" aria-selected="false" data-file="1" class="archive-item min-h-[44px] text-left bg-surface border border-outline-strong hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
+          <div class="flex items-center justify-between w-full">
+            <span class="font-mono text-mono-sm text-on-surface-variant">02 · PDF SLIDES</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4.8 MB</span>
+          </div>
+          <span class="font-headline text-title-lg text-on-surface">Group 6 Presentation Deck</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant break-all">English_Group_6_Slides.pdf</span>
+        </button>
+
+        <button type="button" role="option" aria-selected="false" data-file="2" class="archive-item min-h-[44px] text-left bg-surface border border-outline-strong hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
+          <div class="flex items-center justify-between w-full">
+            <span class="font-mono text-mono-sm text-on-surface-variant">03 · DOCX ARCHIVE</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">108 KB</span>
+          </div>
+          <span class="font-headline text-title-lg text-on-surface">Individual Tasks (Sessions 2–7)</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant break-all">Tugas_Individu_Sesi_2_sampai_7_Daffa_Bahasa_Inggris.docx</span>
+        </button>
+
+        <button type="button" role="option" aria-selected="false" data-file="3" class="archive-item min-h-[44px] text-left bg-surface border border-outline-strong hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
+          <div class="flex items-center justify-between w-full">
+            <span class="font-mono text-mono-sm text-on-surface-variant">04 · DOCX ARCHIVE</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">109 KB</span>
+          </div>
+          <span class="font-headline text-title-lg text-on-surface">Individual Tasks (Sessions 9–14)</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant break-all">Tugas_Individu_Sesi_9_sampai_14_Daffa_Bahasa_Inggris.docx</span>
+        </button>
+      </div>
+
+      <!-- RIGHT PANE: LIVE DOCUMENT READER -->
+      <div class="lg:col-span-7 bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md" aria-live="polite">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline pb-3">
+          <span id="reader-badge" class="font-mono text-mono-sm text-primary uppercase">INSPECTING · PDF PAPER</span>
+          <span id="reader-meta" class="font-mono text-mono-sm text-on-surface-variant">16 PAGES · 255 KB · VERIFIED</span>
+        </div>
+
+        <h2 id="reader-title" class="font-headline text-headline-md text-on-surface">
+          Group 6: Discussion &amp; IT Interview Practice
+        </h2>
+        <p id="reader-summary" class="text-body-md text-on-surface-variant">
+          Co-authored by Muhammad Daffa Hilmi Yudhistiro (2503070) and Delon Nurjati (2503109). Explores structured academic discussion etiquette and practical software engineering interview responses.
+        </p>
+
+        <div class="bg-surface-container border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-on-surface uppercase" data-i18n="toc_label">DOCUMENT CONTENTS &amp; EXCERPT</span>
+          <ul id="reader-toc" class="flex flex-col gap-2 font-mono text-mono-sm text-on-surface-variant">
+            <li>01. Introduction to Technical Group Discussions</li>
+            <li>02. Diplomatic Agreement &amp; Counter-Argument Phrases</li>
+            <li>03. IT Engineering Interview Simulation (STAR Method)</li>
+            <li>04. Conclusion &amp; Academic References</li>
+          </ul>
+        </div>
+
+        <!-- INLINE PDF READER / DOCX HONEST NOTICE -->
+        <div id="inline-preview-wrap" class="flex flex-col gap-gutter-sm">
+          <div id="docx-notice" hidden class="bg-surface-container border border-outline rounded-md p-gutter-md font-mono text-mono-sm text-on-surface-variant" data-i18n="docx_notice">
+            Word (.docx) archives cannot be rendered natively in the browser. Use Download below to open in Microsoft Word or LibreOffice.
+          </div>
+          <div id="pdf-frame-box" hidden class="rounded-md overflow-hidden border border-outline bg-surface-container">
+            <iframe id="pdf-iframe" src="about:blank" title="Document PDF preview" width="800" height="520" class="w-full aspect-[4/3] min-h-[380px] border-0"></iframe>
+          </div>
+        </div>
+
+        <div class="pt-3 flex flex-wrap items-center justify-between gap-gutter-sm border-t border-outline">
+          <span class="font-mono text-mono-sm text-on-surface-variant">LECTURER: DIDI, M.Pd.,Gr.</span>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" id="toggle-inline-pdf" aria-expanded="false" class="min-h-[44px] px-4 py-2 rounded-lg border border-outline-strong font-mono text-mono-sm text-on-surface hover:border-primary transition-colors">
+              PREVIEW INLINE
+            </button>
+            <a id="reader-preview" href="assets/Makalah_Discussion_and_Interview_Practice_Group_6.pdf" target="_blank" rel="noopener" class="min-h-[44px] inline-flex items-center px-4 py-2 rounded-lg border border-outline-strong font-mono text-mono-sm text-on-surface hover:border-primary transition-colors">
+              OPEN PDF ↗
+            </a>
+            <a id="reader-download" href="assets/Makalah_Discussion_and_Interview_Practice_Group_6.pdf" download class="min-h-[44px] inline-flex items-center px-5 py-2 rounded-lg bg-primary text-on-primary font-mono text-mono-sm hover:bg-on-primary-container transition-colors">
+              DOWNLOAD ↓
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / EXPORT FOOTER -->
+    <footer id="contact" class="pt-12 pb-8 border-t border-outline flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+      <div>
+        <p class="font-mono text-mono-sm text-primary uppercase">CONTACT (EXPORT) · POLITEKNIK NEGERI INDRAMAYU</p>
+        <p class="text-body-md text-on-surface-variant mt-1">
+          Muhammad Daffa Hilmi Yudhistiro (2503070) · D3 Teknik Informatika · Class D3TI2C
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-sm font-mono text-mono-sm text-on-surface-variant">
+        <a href="index.html" class="hover:text-primary transition-colors">HOME</a>
+        <span aria-hidden="true">·</span>
+        <a href="lessons.html" class="hover:text-primary transition-colors">LESSONS</a>
+        <span aria-hidden="true">·</span>
+        <a href="group6.html" class="hover:text-primary transition-colors">GROUP 6</a>
+        <span aria-hidden="true">·</span>
+        <span class="text-on-surface">2026</span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const files = [
+        {
+          badge: "INSPECTING · PDF PAPER",
+          meta: "16 PAGES · 255 KB · VERIFIED",
+          title: "Group 6: Discussion & IT Interview Practice",
+          summary: "Co-authored by Muhammad Daffa Hilmi Yudhistiro (2503070) and Delon Nurjati (2503109). Explores structured academic discussion etiquette and practical software engineering interview responses.",
+          toc: [
+            "01. Introduction to Technical Group Discussions",
+            "02. Diplomatic Agreement & Counter-Argument Phrases",
+            "03. IT Engineering Interview Simulation (STAR Method)",
+            "04. Conclusion & Academic References"
+          ],
+          href: "assets/Makalah_Discussion_and_Interview_Practice_Group_6.pdf",
+          isPdf: true
+        },
+        {
+          badge: "INSPECTING · PDF SLIDES",
+          meta: "10 SLIDES · 4.8 MB · VERIFIED",
+          title: "Group 6 Presentation Slides Deck",
+          summary: "Visual presentation deck delivered in class D3TI2C covering key speaking frameworks, live roleplay prompts, and interview evaluation rubrics.",
+          toc: [
+            "Slide 01–03: Topic Framing & Team Roles",
+            "Slide 04–06: Academic Discussion Expressions",
+            "Slide 07–08: Live IT Interview Roleplay Prompts",
+            "Slide 09–10: Key Takeaways & Audience Q&A"
+          ],
+          href: "assets/English_Group_6_Slides.pdf",
+          isPdf: true
+        },
+        {
+          badge: "INSPECTING · DOCX ARCHIVE",
+          meta: "19 PAGES · 108 KB · VERIFIED",
+          title: "Individual Assignments (Sessions 2–7)",
+          summary: "Comprehensive first-half bilingual coursework compilation (EN + ID) documenting 30 essay questions, answer keys, grammar drills, and technical reading exercises.",
+          toc: [
+            "Session 02–03: Parts of Speech & Present Tenses",
+            "Session 04: Past Simple vs. Present Perfect Drills",
+            "Session 05–06: Passive Voice in Technical Writing",
+            "Session 07: Mid-Term Academic Reading Responses"
+          ],
+          href: "assets/Tugas_Individu_Sesi_2_sampai_7_Daffa_Bahasa_Inggris.docx",
+          isPdf: false
+        },
+        {
+          badge: "INSPECTING · DOCX ARCHIVE",
+          meta: "19 PAGES · 109 KB · VERIFIED",
+          title: "Individual Assignments (Sessions 9–14)",
+          summary: "Second-half bilingual coursework compilation (EN + ID) covering 30 essay questions, answer keys, discussion techniques, and IT job interview Q&A scripts.",
+          toc: [
+            "Session 09–10: Academic Writing & Presentation",
+            "Session 11: Group Discussion Preparation Notes",
+            "Session 12–13: Software Engineering Interview Q&A",
+            "Session 14: Final Course Reflection & Summary"
+          ],
+          href: "assets/Tugas_Individu_Sesi_9_sampai_14_Daffa_Bahasa_Inggris.docx",
+          isPdf: false
+        }
+      ];
+
+      const dict = {
+        en: {
+          skip: "Skip to main content",
+          nav_home: "HOME",
+          nav_about: "ABOUT",
+          nav_lessons: "LESSONS",
+          nav_group6: "GROUP 6",
+          nav_files: "FILES",
+          nav_contact: "CONTACT",
+          files_intro: "Select any of the 4 verified English course submissions on the left to inspect its table of contents, preview PDFs inline, or download the file.",
+          toc_label: "DOCUMENT CONTENTS & EXCERPT",
+          docx_notice: "Word (.docx) archives cannot be rendered natively in the browser. Use Download below to open in Microsoft Word or LibreOffice."
+        },
+        id: {
+          skip: "Langsung ke konten utama",
+          nav_home: "BERANDA",
+          nav_about: "TENTANG",
+          nav_lessons: "MATERI",
+          nav_group6: "KELOMPOK 6",
+          nav_files: "BERKAS",
+          nav_contact: "KONTAK",
+          files_intro: "Pilih salah satu dari 4 dokumen tugas Bahasa Inggris di sebelah kiri untuk melihat ringkasan isi, pratinjau PDF langsung, atau mengunduh berkasnya.",
+          toc_label: "DAFTAR ISI & RINGKASAN",
+          docx_notice: "Berkas Word (.docx) tidak dapat ditampilkan langsung di browser. Gunakan tombol Unduh di bawah untuk membukanya di Microsoft Word atau LibreOffice."
+        }
+      };
+
+      const items = document.querySelectorAll(".archive-item");
+      const toggleInlineBtn = document.getElementById("toggle-inline-pdf");
+      const pdfFrameBox = document.getElementById("pdf-frame-box");
+      const pdfIframe = document.getElementById("pdf-iframe");
+      const docxNotice = document.getElementById("docx-notice");
+      let activeIndex = 0;
+      let inlineOpen = false;
+
+      function updateInlinePreview() {
+        const f = files[activeIndex];
+        if (!f.isPdf) {
+          toggleInlineBtn.hidden = true;
+          pdfFrameBox.hidden = true;
+          pdfIframe.src = "about:blank";
+          docxNotice.hidden = false;
+          return;
+        }
+        docxNotice.hidden = true;
+        toggleInlineBtn.hidden = false;
+        toggleInlineBtn.setAttribute("aria-expanded", String(inlineOpen));
+        toggleInlineBtn.textContent = inlineOpen ? "HIDE PREVIEW" : "PREVIEW INLINE";
+        pdfFrameBox.hidden = !inlineOpen;
+        pdfIframe.src = inlineOpen ? f.href : "about:blank";
+      }
+
+      function selectFile(idx) {
+        activeIndex = (idx + files.length) % files.length;
+        const f = files[activeIndex];
+        document.getElementById("reader-badge").textContent = f.badge;
+        document.getElementById("reader-meta").textContent = f.meta;
+        document.getElementById("reader-title").textContent = f.title;
+        document.getElementById("reader-summary").textContent = f.summary;
+
+        const dlBtn = document.getElementById("reader-download");
+        const prevBtn = document.getElementById("reader-preview");
+        dlBtn.setAttribute("href", f.href);
+        if (f.isPdf) {
+          prevBtn.hidden = false;
+          prevBtn.setAttribute("href", f.href);
+        } else {
+          prevBtn.hidden = true;
+        }
+
+        const tocEl = document.getElementById("reader-toc");
+        tocEl.innerHTML = "";
+        f.toc.forEach((line) => {
+          const li = document.createElement("li");
+          li.textContent = line;
+          tocEl.appendChild(li);
+        });
+
+        items.forEach((b, i) => {
+          const active = i === activeIndex;
+          b.setAttribute("aria-selected", String(active));
+          b.classList.toggle("border-primary", active);
+          b.classList.toggle("bg-primary-container/20", active);
+          b.classList.toggle("border-outline-strong", !active);
+        });
+
+        updateInlinePreview();
+      }
+
+      toggleInlineBtn.addEventListener("click", () => {
+        inlineOpen = !inlineOpen;
+        updateInlinePreview();
+      });
+
+      items.forEach((btn) => {
+        btn.addEventListener("click", () => selectFile(Number(btn.getAttribute("data-file"))));
+        btn.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            const next = (activeIndex + 1) % items.length;
+            items[next].focus();
+            selectFile(next);
+          } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            const prev = (activeIndex - 1 + items.length) % items.length;
+            items[prev].focus();
+            selectFile(prev);
+          }
+        });
+      });
+
+      document.addEventListener("DOMContentLoaded", () => {
+        globalThis.PortfolioUI.initLanguage(dict);
+        const params = new URLSearchParams(window.location.search);
+        const docParam = Number(params.get("doc"));
+        const initialIdx = Number.isInteger(docParam) && docParam >= 0 && docParam < files.length ? docParam : 0;
+        selectFile(initialIdx);
+      });
+    })();
+  </script>
+</body>
+</html>
