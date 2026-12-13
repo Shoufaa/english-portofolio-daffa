@@ -151,8 +151,8 @@
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
 
       <!-- LEFT PANE: 4 FILES LIST -->
-      <div id="files-listbox" class="lg:col-span-5 flex flex-col gap-gutter-sm" role="listbox" aria-label="Coursework files">
-        <button type="button" role="option" aria-selected="true" data-file="0" class="archive-item min-h-[44px] text-left bg-surface border border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
+      <div id="files-listbox" data-reveal-stagger="65" class="lg:col-span-5 flex flex-col gap-gutter-sm" role="listbox" aria-label="Coursework files">
+        <button type="button" role="option" aria-selected="true" data-file="0" data-reveal class="archive-item interactive-card min-h-[44px] text-left bg-surface border border-primary rounded-lg p-gutter-md flex flex-col gap-1">
           <div class="flex items-center justify-between w-full">
             <span class="font-mono text-mono-sm text-primary">01 · PDF PAPER</span>
             <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">255 KB</span>
@@ -161,7 +161,7 @@
           <span class="font-mono text-mono-sm text-on-surface-variant break-all">Makalah_Discussion_and_Interview_Practice_Group_6.pdf</span>
         </button>
 
-        <button type="button" role="option" aria-selected="false" data-file="1" class="archive-item min-h-[44px] text-left bg-surface border border-outline-strong hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
+        <button type="button" role="option" aria-selected="false" data-file="1" data-reveal class="archive-item interactive-card min-h-[44px] text-left bg-surface border border-outline-strong hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1">
           <div class="flex items-center justify-between w-full">
             <span class="font-mono text-mono-sm text-on-surface-variant">02 · PDF SLIDES</span>
             <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4.8 MB</span>
@@ -170,7 +170,7 @@
           <span class="font-mono text-mono-sm text-on-surface-variant break-all">English_Group_6_Slides.pdf</span>
         </button>
 
-        <button type="button" role="option" aria-selected="false" data-file="2" class="archive-item min-h-[44px] text-left bg-surface border border-outline-strong hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
+        <button type="button" role="option" aria-selected="false" data-file="2" data-reveal class="archive-item interactive-card min-h-[44px] text-left bg-surface border border-outline-strong hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1">
           <div class="flex items-center justify-between w-full">
             <span class="font-mono text-mono-sm text-on-surface-variant">03 · DOCX ARCHIVE</span>
             <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">108 KB</span>
@@ -179,7 +179,7 @@
           <span class="font-mono text-mono-sm text-on-surface-variant break-all">Tugas_Individu_Sesi_2_sampai_7_Daffa_Bahasa_Inggris.docx</span>
         </button>
 
-        <button type="button" role="option" aria-selected="false" data-file="3" class="archive-item min-h-[44px] text-left bg-surface border border-outline-strong hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
+        <button type="button" role="option" aria-selected="false" data-file="3" data-reveal class="archive-item interactive-card min-h-[44px] text-left bg-surface border border-outline-strong hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1">
           <div class="flex items-center justify-between w-full">
             <span class="font-mono text-mono-sm text-on-surface-variant">04 · DOCX ARCHIVE</span>
             <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">109 KB</span>
@@ -190,7 +190,7 @@
       </div>
 
       <!-- RIGHT PANE: LIVE DOCUMENT READER -->
-      <div class="lg:col-span-7 bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md" aria-live="polite">
+      <div data-reveal class="lg:col-span-7 bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md" aria-live="polite">
         <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline pb-3">
           <span id="reader-badge" class="font-mono text-mono-sm text-primary uppercase">INSPECTING · PDF PAPER</span>
           <span id="reader-meta" class="font-mono text-mono-sm text-on-surface-variant">16 PAGES · 255 KB · VERIFIED</span>
@@ -390,13 +390,17 @@
         pdfIframe.src = inlineOpen ? f.href : "about:blank";
       }
 
-      function selectFile(idx) {
+      function selectFile(idx, animate) {
         activeIndex = (idx + files.length) % files.length;
         const f = files[activeIndex];
-        document.getElementById("reader-badge").textContent = f.badge;
-        document.getElementById("reader-meta").textContent = f.meta;
-        document.getElementById("reader-title").textContent = f.title;
-        document.getElementById("reader-summary").textContent = f.summary;
+        const badgeEl = document.getElementById("reader-badge");
+        const metaEl = document.getElementById("reader-meta");
+        const titleEl = document.getElementById("reader-title");
+        const summaryEl = document.getElementById("reader-summary");
+        badgeEl.textContent = f.badge;
+        metaEl.textContent = f.meta;
+        titleEl.textContent = f.title;
+        summaryEl.textContent = f.summary;
 
         const dlBtn = document.getElementById("reader-download");
         const prevBtn = document.getElementById("reader-preview");
@@ -416,6 +420,10 @@
           tocEl.appendChild(li);
         });
 
+        if (animate) {
+          [badgeEl, titleEl, summaryEl, tocEl].forEach((el) => globalThis.PortfolioUI.triggerSwap(el));
+        }
+
         items.forEach((b, i) => {
           const active = i === activeIndex;
           b.setAttribute("aria-selected", String(active));
@@ -430,21 +438,24 @@
       toggleInlineBtn.addEventListener("click", () => {
         inlineOpen = !inlineOpen;
         updateInlinePreview();
+        if (inlineOpen) {
+          globalThis.PortfolioUI.triggerSwap(pdfFrameBox);
+        }
       });
 
       items.forEach((btn) => {
-        btn.addEventListener("click", () => selectFile(Number(btn.getAttribute("data-file"))));
+        btn.addEventListener("click", () => selectFile(Number(btn.getAttribute("data-file")), true));
         btn.addEventListener("keydown", (e) => {
           if (e.key === "ArrowDown") {
             e.preventDefault();
             const next = (activeIndex + 1) % items.length;
             items[next].focus();
-            selectFile(next);
+            selectFile(next, true);
           } else if (e.key === "ArrowUp") {
             e.preventDefault();
             const prev = (activeIndex - 1 + items.length) % items.length;
             items[prev].focus();
-            selectFile(prev);
+            selectFile(prev, true);
           }
         });
       });
@@ -454,7 +465,7 @@
         const params = new URLSearchParams(window.location.search);
         const docParam = Number(params.get("doc"));
         const initialIdx = Number.isInteger(docParam) && docParam >= 0 && docParam < files.length ? docParam : 0;
-        selectFile(initialIdx);
+        selectFile(initialIdx, false);
       });
     })();
   </script>

@@ -153,15 +153,15 @@
           </p>
         </div>
 
-        <div class="flex items-center gap-gutter-md bg-surface border border-outline rounded-md px-gutter-lg py-gutter-md self-start lg:self-auto">
+        <div data-reveal class="flex items-center gap-gutter-md bg-surface border border-outline rounded-md px-gutter-lg py-gutter-md self-start lg:self-auto">
           <div class="flex flex-col">
             <span class="font-mono text-mono-sm text-on-surface-variant" data-i18n="total_completed">TOTAL COMPLETED</span>
-            <span class="font-headline text-headline-md text-primary tabular-nums">13 / 13</span>
+            <span class="font-headline text-headline-md text-primary tabular-nums"><span data-count-to="13">13</span> / 13</span>
           </div>
           <div class="w-px h-8 bg-outline" aria-hidden="true"></div>
           <div class="flex flex-col">
             <span class="font-mono text-mono-sm text-on-surface-variant" data-i18n="essay_items">ESSAY ITEMS</span>
-            <span class="font-headline text-headline-md text-on-surface tabular-nums">60+</span>
+            <span data-count-to="60" data-count-suffix="+" class="font-headline text-headline-md text-on-surface tabular-nums">60+</span>
           </div>
         </div>
       </div>
@@ -195,9 +195,9 @@
     </section>
 
     <!-- SESSIONS GRID -->
-    <section aria-label="Session modules" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+    <section aria-label="Session modules" data-reveal-stagger="55" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
 
-      <article data-category="grammar" class="lesson-card bg-surface border border-outline hover:border-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change">
+      <article data-category="grammar" data-reveal class="lesson-card interactive-card bg-surface border border-outline hover:border-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
         <div class="flex flex-col gap-gutter-sm">
           <div class="flex items-center justify-between">
             <span class="font-mono text-mono-sm text-primary">SESSION 02 · GRAMMAR</span>
@@ -212,7 +212,7 @@
         </div>
       </article>
 
-      <article data-category="grammar" class="lesson-card bg-surface border border-outline hover:border-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change">
+      <article data-category="grammar" data-reveal class="lesson-card interactive-card bg-surface border border-outline hover:border-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
         <div class="flex flex-col gap-gutter-sm">
           <div class="flex items-center justify-between">
             <span class="font-mono text-mono-sm text-primary">SESSION 03 · GRAMMAR</span>
@@ -227,7 +227,7 @@
         </div>
       </article>
 
-      <article data-category="grammar" class="lesson-card bg-surface border border-outline hover:border-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change">
+      <article data-category="grammar" data-reveal class="lesson-card interactive-card bg-surface border border-outline hover:border-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
         <div class="flex flex-col gap-gutter-sm">
           <div class="flex items-center justify-between">
             <span class="font-mono text-mono-sm text-primary">SESSION 04 · GRAMMAR</span>
@@ -242,7 +242,7 @@
         </div>
       </article>
 
-      <article data-category="grammar" class="lesson-card bg-surface border border-outline hover:border-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change">
+      <article data-category="grammar" data-reveal class="lesson-card interactive-card bg-surface border border-outline hover:border-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
         <div class="flex flex-col gap-gutter-sm">
           <div class="flex items-center justify-between">
             <span class="font-mono text-mono-sm text-primary">SESSION 05–06 · GRAMMAR</span>
@@ -257,7 +257,7 @@
         </div>
       </article>
 
-      <article data-category="discussion" class="lesson-card bg-surface border border-outline hover:border-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change">
+      <article data-category="discussion" data-reveal class="lesson-card interactive-card bg-surface border border-outline hover:border-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
         <div class="flex flex-col gap-gutter-sm">
           <div class="flex items-center justify-between">
             <span class="font-mono text-mono-sm text-primary">SESSION 07–09 · WRITING</span>
@@ -272,7 +272,7 @@
         </div>
       </article>
 
-      <article data-category="discussion" class="lesson-card bg-surface border border-outline hover:border-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change">
+      <article data-category="discussion" data-reveal class="lesson-card interactive-card bg-surface border border-outline hover:border-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
         <div class="flex flex-col gap-gutter-sm">
           <div class="flex items-center justify-between">
             <span class="font-mono text-mono-sm text-primary">SESSION 10–11 · DISCUSSION</span>
@@ -287,7 +287,7 @@
         </div>
       </article>
 
-      <article data-category="interview" class="lesson-card bg-surface border border-outline hover:border-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change">
+      <article data-category="interview" data-reveal class="lesson-card interactive-card bg-surface border border-outline hover:border-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
         <div class="flex flex-col gap-gutter-sm">
           <div class="flex items-center justify-between">
             <span class="font-mono text-mono-sm text-primary">SESSION 12–13 · INTERVIEW</span>
@@ -302,7 +302,7 @@
         </div>
       </article>
 
-      <article data-category="interview" class="lesson-card bg-surface border border-outline hover:border-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change">
+      <article data-category="interview" data-reveal class="lesson-card interactive-card bg-surface border border-outline hover:border-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
         <div class="flex flex-col gap-gutter-sm">
           <div class="flex items-center justify-between">
             <span class="font-mono text-mono-sm text-primary">SESSION 14 · PRESENTATION</span>
@@ -423,7 +423,7 @@
         }
       };
 
-      function applyFilters() {
+      function applyFilters(animate) {
         const query = (searchInput.value || "").trim().toLowerCase();
         let visibleCount = 0;
 
@@ -432,17 +432,29 @@
           const textMatch = !query || card.textContent.toLowerCase().includes(query);
           const show = catMatch && textMatch;
           card.hidden = !show;
-          if (show) visibleCount += 1;
+          if (show) {
+            card.classList.add("is-revealed");
+            if (animate) {
+              card.style.animationDelay = `${Math.min(visibleCount * 35, 210)}ms`;
+              globalThis.PortfolioUI.triggerSwap(card);
+            } else {
+              card.style.animationDelay = "";
+            }
+            visibleCount += 1;
+          }
         });
 
         emptyState.hidden = visibleCount > 0;
+        if (visibleCount === 0 && animate) {
+          globalThis.PortfolioUI.triggerSwap(emptyState);
+        }
         const isId = globalThis.PortfolioUI.getLanguage() === "id";
         countEl.textContent = isId
           ? `Menampilkan ${visibleCount} kelompok modul (Pertemuan 2–14)`
           : `Showing ${visibleCount} module groups (Sessions 2–14)`;
       }
 
-      function setCategory(cat) {
+      function setCategory(cat, animate) {
         activeCategory = ["all", "grammar", "discussion", "interview"].includes(cat) ? cat : "all";
         filterBtns.forEach((b) => {
           const isMatch = b.getAttribute("data-filter") === activeCategory;
@@ -454,24 +466,24 @@
           b.classList.toggle("border-outline-strong", !isMatch);
           b.classList.toggle("text-on-surface-variant", !isMatch);
         });
-        applyFilters();
+        applyFilters(Boolean(animate));
       }
 
       filterBtns.forEach((btn) => {
-        btn.addEventListener("click", () => setCategory(btn.getAttribute("data-filter")));
+        btn.addEventListener("click", () => setCategory(btn.getAttribute("data-filter"), true));
       });
 
-      searchInput.addEventListener("input", applyFilters);
+      searchInput.addEventListener("input", () => applyFilters(false));
       resetBtn.addEventListener("click", () => {
         searchInput.value = "";
-        setCategory("all");
+        setCategory("all", true);
       });
 
       document.addEventListener("DOMContentLoaded", () => {
-        globalThis.PortfolioUI.initLanguage(dict, applyFilters);
+        globalThis.PortfolioUI.initLanguage(dict, () => applyFilters(false));
         const params = new URLSearchParams(window.location.search);
         const initialFilter = params.get("filter") || "all";
-        setCategory(initialFilter);
+        setCategory(initialFilter, false);
       });
     })();
   </script>

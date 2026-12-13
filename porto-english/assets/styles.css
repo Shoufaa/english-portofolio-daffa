@@ -157,6 +157,179 @@ body.focus-mode #layers-inspector {
   transform: translateX(-50%) translateY(0);
 }
 
+/* Top scroll hairline bar inside sticky header */
+.top-scroll-track {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background: transparent;
+  overflow: hidden;
+}
+
+.top-scroll-fill {
+  width: 100%;
+  height: 100%;
+  background: #F5A623;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* Purposeful scroll-reveal system (IntersectionObserver driven) */
+.js-motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-motion [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero Figma frame choreography (plays once on entrance; portrait stays visible for LCP) */
+@keyframes drawArrowStroke {
+  from {
+    stroke-dashoffset: 68;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes anchorSnapIn {
+  from {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes heroPillIn {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+    scale: 0.92;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+.hero-arrow-path {
+  stroke-dasharray: 68;
+  stroke-dashoffset: 0;
+}
+
+.js-motion .hero-arrow-path {
+  stroke-dashoffset: 68;
+  animation: drawArrowStroke 650ms cubic-bezier(0.22, 1, 0.36, 1) 180ms forwards;
+}
+
+.js-motion .hero-anchor {
+  animation: anchorSnapIn 380ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.js-motion .hero-anchor:nth-of-type(2) { animation-delay: 80ms; }
+.js-motion .hero-anchor:nth-of-type(3) { animation-delay: 140ms; }
+.js-motion .hero-anchor:nth-of-type(4) { animation-delay: 200ms; }
+
+.hero-pill-parallax {
+  translate: var(--px, 0px) var(--py, 0px);
+  transition: translate 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-motion .hero-pill-enter {
+  animation: heroPillIn 460ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Mastery SVG progress ring smooth draw */
+.skill-ring-progress {
+  transition: stroke-dashoffset 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Interactive card hover & tactile press affordances */
+.interactive-card {
+  transition:
+    translate 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease-out,
+    background-color 180ms ease-out;
+}
+
+.interactive-card:hover {
+  translate: 0 -3px;
+}
+
+.interactive-card:active {
+  translate: 0 -1px;
+  scale: 0.99;
+}
+
+a:active,
+button:active {
+  scale: 0.985;
+}
+
+/* Content swap feedback for showcase, Q&A simulator, file reader, and filtered cards */
+@keyframes contentSwapUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.is-swapping {
+  animation: contentSwapUp 260ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.stack-layer-back,
+.stack-layer-mid {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.showcase-deck.is-nudged .stack-layer-back {
+  transform: rotate(3.5deg) translate(4px, -3px);
+}
+
+.showcase-deck.is-nudged .stack-layer-mid {
+  transform: rotate(-2.5deg) translate(-4px, 2px);
+}
+
+/* Modal backdrop & dialog spring entrance/exit */
+.modal-backdrop {
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+}
+
+.modal-panel {
+  opacity: 0;
+  transform: translateY(12px) scale(0.97);
+  transition:
+    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-backdrop.is-open .modal-panel {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
 /* Respect user motion preferences (R-39) */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -166,5 +339,10 @@ body.focus-mode #layers-inspector {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .js-motion [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

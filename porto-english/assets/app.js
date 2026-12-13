@@ -87,6 +87,16 @@ globalThis.tailwind.config = {
 
   let toastTimer = null;
 
+  /** Check whether the user requested reduced motion. */
+  function prefersReducedMotion() {
+    return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  // Enable progressive animation styles before body renders to avoid FOUC.
+  if (document.documentElement && !prefersReducedMotion()) {
+    document.documentElement.classList.add('js-motion');
+  }
+
   /** Display a non-intrusive status toast for workspace actions. */
   function showToast(msg) {
     let el = document.getElementById('workspace-toast');
@@ -129,21 +139,221 @@ globalThis.tailwind.config = {
     }
   }
 
-  /** Update scroll progress readout in the right Layers panel. */
+  /** Update scroll progress readout in the right Layers panel and sticky header hairline. */
   function initScrollProgress() {
     const pctEl = document.getElementById('scroll-pct');
     const barEl = document.getElementById('scroll-bar');
-    if (!pctEl || !barEl) return;
+    const header = document.querySelector('header');
+    let topFill = document.getElementById('top-scroll-fill');
+
+    if (header && !topFill) {
+      const track = document.createElement('div');
+      track.className = 'top-scroll-track';
+      track.setAttribute('aria-hidden', 'true');
+      topFill = document.createElement('div');
+      topFill.id = 'top-scroll-fill';
+      topFill.className = 'top-scroll-fill';
+      track.appendChild(topFill);
+      header.appendChild(track);
+    }
+
+    if (!pctEl && !barEl && !topFill) return;
 
     function updateScroll() {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / docHeight) * 100))) : 0;
-      pctEl.textContent = pct + '%';
-      barEl.style.width = Math.max(8, pct) + '%';
+      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+      const pct = Math.round(ratio * 100);
+      if (pctEl) pctEl.textContent = pct + '%';
+      if (barEl) barEl.style.width = Math.max(8, pct) + '%';
+      if (topFill) topFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
 
     window.addEventListener('scroll', updateScroll, { passive: true });
+    window.addEventListener('resize', updateScroll, { passive: true });
     updateScroll();
+  }
+
+  /** Animate numeric stats smoothly from 0 to target once on reveal. */
+  function animateCounter(el) {
+    if (!el || el.dataset.counted === 'true') return;
+    el.dataset.counted = 'true';
+
+    const target = Number(el.getAttribute('data-count-to'));
+    const suffix = el.getAttribute('data-count-suffix') || '';
+    if (!Number.isFinite(target) || prefersReducedMotion()) {
+      el.textContent = `${target}${suffix}`;
+      return;
+    }
+
+    const duration = 700;
+    const start = performance.now();
+
+    function frame(now) {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = `${Math.round(target * eased)}${suffix}`;
+      if (progress < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        el.textContent = `${target}${suffix}`;
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  /** Animate SVG mastery rings smoothly from full circumference to target offset. */
+  function prepareSkillRings() {
+    const rings = document.querySelectorAll('.skill-ring-progress');
+    if (rings.length === 0 || prefersReducedMotion()) return;
+
+    rings.forEach((circle) => {
+      const targetOffset = circle.getAttribute('stroke-dashoffset') || '0';
+      const dashArray = circle.getAttribute('stroke-dasharray') || '213.6';
+      circle.dataset.targetOffset = targetOffset;
+      circle.setAttribute('stroke-dashoffset', dashArray);
+    });
+  }
+
+  function revealSkillRings(scope) {
+    const root = scope || document;
+    root.querySelectorAll('.skill-ring-progress').forEach((circle, idx) => {
+      if (circle.dataset.drawn === 'true') return;
+      circle.dataset.drawn = 'true';
+      const target = circle.dataset.targetOffset;
+      if (target === undefined) return;
+      setTimeout(() => {
+        requestAnimationFrame(() => {
+          circle.setAttribute('stroke-dashoffset', target);
+        });
+      }, idx * 70);
+    });
+  }
+
+  /** Scroll-triggered one-shot reveal choreography with staggered children. */
+  function initScrollReveals() {
+    prepareSkillRings();
+
+    document.querySelectorAll('[data-reveal-stagger]').forEach((group) => {
+      const step = Number(group.getAttribute('data-reveal-stagger')) || 65;
+      group.querySelectorAll('[data-reveal]').forEach((child, idx) => {
+        child.style.setProperty('--reveal-delay', `${Math.min(idx * step, 390)}ms`);
+      });
+    });
+
+    const targets = document.querySelectorAll('[data-reveal]');
+    const counters = document.querySelectorAll('[data-count-to]');
+
+    if (prefersReducedMotion() || typeof IntersectionObserver === 'undefined') {
+      targets.forEach((el) => el.classList.add('is-revealed'));
+      counters.forEach((el) => animateCounter(el));
+      revealSkillRings(document);
+      return;
+    }
+
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          el.classList.add('is-revealed');
+          if (el.hasAttribute('data-count-to')) {
+            animateCounter(el);
+          }
+          el.querySelectorAll('[data-count-to]').forEach((c) => animateCounter(c));
+          if (el.querySelector('.skill-ring-progress')) {
+            revealSkillRings(el);
+          }
+          observer.unobserve(el);
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+    );
+
+    targets.forEach((el) => revealObserver.observe(el));
+
+    // Observe standalone counters outside [data-reveal] wrappers if any exist.
+    counters.forEach((el) => {
+      if (!el.closest('[data-reveal]')) {
+        revealObserver.observe(el);
+      }
+    });
+  }
+
+  /** Pointer-driven depth parallax inside the Hero Figma frame on desktop fine pointers. */
+  function initHeroParallax() {
+    const stage = document.querySelector('[data-hero-stage]');
+    if (!stage || prefersReducedMotion()) return;
+    if (window.matchMedia && !window.matchMedia('(pointer: fine)').matches) return;
+
+    const layers = stage.querySelectorAll('[data-parallax-depth]');
+    const spotlight = stage.querySelector('[data-spotlight]');
+    if (layers.length === 0 && !spotlight) return;
+
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let rafId = null;
+
+    function tick() {
+      currentX += (targetX - currentX) * 0.14;
+      currentY += (targetY - currentY) * 0.14;
+
+      layers.forEach((layer) => {
+        const depth = Number(layer.getAttribute('data-parallax-depth')) || 8;
+        layer.style.setProperty('--px', `${(currentX * depth).toFixed(2)}px`);
+        layer.style.setProperty('--py', `${(currentY * depth).toFixed(2)}px`);
+      });
+
+      if (spotlight) {
+        const sx = (50 + currentX * 8).toFixed(1);
+        const sy = (42 + currentY * 8).toFixed(1);
+        spotlight.style.background = `radial-gradient(circle at ${sx}% ${sy}%, rgba(245, 166, 35, 0.16) 0%, rgba(245, 166, 35, 0.05) 44%, rgba(14, 14, 15, 0) 72%)`;
+      }
+
+      const settled = Math.abs(targetX - currentX) < 0.005 && Math.abs(targetY - currentY) < 0.005;
+      if (!settled) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    }
+
+    function scheduleTick() {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }
+
+    const host = document.getElementById('home') || stage;
+    host.addEventListener('mousemove', (e) => {
+      const rect = stage.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      targetX = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width - 0.5) * 2));
+      targetY = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height - 0.5) * 2));
+      scheduleTick();
+    });
+
+    host.addEventListener('mouseleave', () => {
+      targetX = 0;
+      targetY = 0;
+      scheduleTick();
+    });
+  }
+
+  /** Replay a quick one-shot content swap animation on an element. */
+  function triggerSwap(el) {
+    if (!el || prefersReducedMotion()) return;
+    el.classList.remove('is-swapping');
+    void el.offsetWidth;
+    el.classList.add('is-swapping');
+    el.addEventListener(
+      'animationend',
+      () => {
+        el.classList.remove('is-swapping');
+        el.style.animationDelay = '';
+      },
+      { once: true }
+    );
   }
 
   /** Initialize workspace dock controls and keyboard shortcuts. */
@@ -178,7 +388,7 @@ globalThis.tailwind.config = {
     const topBtn = document.getElementById('dock-top-btn');
     if (topBtn) {
       topBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
       });
     }
 
@@ -296,11 +506,15 @@ globalThis.tailwind.config = {
     initLanguage,
     showToast,
     trapFocus,
+    triggerSwap,
+    prefersReducedMotion,
     getLanguage: () => localStorage.getItem(LANG_KEY) || 'en',
   };
 
   document.addEventListener('DOMContentLoaded', () => {
     initScrollProgress();
     initWorkspaceDock();
+    initScrollReveals();
+    initHeroParallax();
   });
 })();

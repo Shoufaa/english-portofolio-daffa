@@ -143,24 +143,24 @@
         <!-- Lecturer attribution (visible across mobile + desktop) -->
         <div class="flex items-center gap-2 md:self-end md:mr-10 mb-4 md:mb-2">
           <svg width="42" height="28" viewBox="0 0 48 32" fill="none" aria-hidden="true" class="hidden md:block text-primary">
-            <path d="M44 4C30 4 18 10 8 24M8 24L16 23M8 24L10 16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path class="hero-arrow-path" d="M44 4C30 4 18 10 8 24M8 24L16 23M8 24L10 16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
           </svg>
           <span class="font-display italic text-body-lg sm:text-title-lg text-primary" data-i18n="lecturer_note">Lecturer: DIDI, M.Pd.,Gr.</span>
         </div>
 
         <!-- Giant Layered Display Typography + Monochrome Portrait Cutout inside subtle Figma frame bounds -->
-        <div class="relative w-full max-w-4xl py-4 px-2 sm:px-6 flex flex-col items-center justify-center select-none border border-outline/60 rounded-lg bg-surface/20">
+        <div data-hero-stage class="relative w-full max-w-4xl py-4 px-2 sm:px-6 flex flex-col items-center justify-center select-none border border-outline/60 rounded-lg bg-surface/20">
           <!-- Figma selection corner anchors -->
-          <span aria-hidden="true" class="w-2.5 h-2.5 bg-canvas border border-primary absolute -top-1.5 -left-1.5"></span>
-          <span aria-hidden="true" class="w-2.5 h-2.5 bg-canvas border border-primary absolute -top-1.5 -right-1.5"></span>
-          <span aria-hidden="true" class="w-2.5 h-2.5 bg-canvas border border-primary absolute -bottom-1.5 -left-1.5"></span>
-          <span aria-hidden="true" class="w-2.5 h-2.5 bg-canvas border border-primary absolute -bottom-1.5 -right-1.5"></span>
+          <span aria-hidden="true" class="hero-anchor w-2.5 h-2.5 bg-canvas border border-primary absolute -top-1.5 -left-1.5"></span>
+          <span aria-hidden="true" class="hero-anchor w-2.5 h-2.5 bg-canvas border border-primary absolute -top-1.5 -right-1.5"></span>
+          <span aria-hidden="true" class="hero-anchor w-2.5 h-2.5 bg-canvas border border-primary absolute -bottom-1.5 -left-1.5"></span>
+          <span aria-hidden="true" class="hero-anchor w-2.5 h-2.5 bg-canvas border border-primary absolute -bottom-1.5 -right-1.5"></span>
 
           <!-- Floating Figma Pills (Desktop/Tablet) -->
-          <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-pill-white text-on-pill-white font-label text-label-sm absolute left-4 top-4 z-20 -rotate-3 shadow-sm">
+          <span data-parallax-depth="10" style="animation-delay: 120ms;" class="hero-pill-parallax hero-pill-enter hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-pill-white text-on-pill-white font-label text-label-sm absolute left-4 top-4 z-20 -rotate-3 shadow-sm">
             Sessions 2–14
           </span>
-          <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm absolute right-6 top-8 z-20 rotate-3 shadow-sm">
+          <span data-parallax-depth="-8" style="animation-delay: 180ms;" class="hero-pill-parallax hero-pill-enter hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm absolute right-6 top-8 z-20 rotate-3 shadow-sm">
             D3TI2C
           </span>
 
@@ -170,7 +170,7 @@
           </h1>
 
           <!-- Center Monochrome Student Portrait Cutout -->
-          <div class="relative z-10 -my-4 sm:-my-7 w-48 sm:w-64 md:w-72 aspect-[3/4] flex items-center justify-center portrait-spotlight rounded-full">
+          <div data-spotlight class="relative z-10 -my-4 sm:-my-7 w-48 sm:w-64 md:w-72 aspect-[3/4] flex items-center justify-center portrait-spotlight rounded-full">
             <img src="assets/profile.png" width="354" height="472" fetchpriority="high" alt="Studio portrait of Muhammad Daffa Hilmi Yudhistiro" class="w-full h-full object-contain grayscale hover:grayscale-0 contrast-115 portrait-fade transition-all duration-surface-enter drop-shadow-[0_18px_32px_rgba(0,0,0,0.85)]">
             <span class="font-display italic hero-display-serif text-primary absolute bottom-5 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap drop-shadow-md">
               Course
@@ -183,10 +183,10 @@
           </p>
 
           <!-- Bottom Floating Figma Pills (Desktop/Tablet) -->
-          <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-pill-blue text-on-pill-blue font-label text-label-sm absolute left-4 bottom-4 z-20 rotate-2 shadow-sm">
+          <span data-parallax-depth="-10" style="animation-delay: 240ms;" class="hero-pill-parallax hero-pill-enter hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-pill-blue text-on-pill-blue font-label text-label-sm absolute left-4 bottom-4 z-20 rotate-2 shadow-sm">
             Discussion &amp; Interview
           </span>
-          <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-pill-red text-on-pill-red font-label text-label-sm absolute right-6 bottom-5 z-20 -rotate-2 shadow-sm">
+          <span data-parallax-depth="8" style="animation-delay: 300ms;" class="hero-pill-parallax hero-pill-enter hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-pill-red text-on-pill-red font-label text-label-sm absolute right-6 bottom-5 z-20 -rotate-2 shadow-sm">
             Polindra
           </span>
         </div>
@@ -234,97 +234,97 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
         <!-- Left 2/3 Column: Bold Editorial Statement with Restrained Amber Accents -->
-        <div class="lg:col-span-8">
+        <div class="lg:col-span-8" data-reveal>
           <h2 id="about-statement" data-i18n="about_stmt" data-i18n-html class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface leading-snug text-pretty">
             I am <span class="bg-primary-container text-primary px-2 py-0.5 rounded-sm inline-block">Muhammad Daffa Hilmi Yudhistiro</span>, a D3 Informatics Engineering student at Politeknik Negeri Indramayu documenting <span class="border-b-2 border-primary/70">14 sessions</span> of English grammar, group discussions, and IT interview practice guided by <span class="bg-primary-container text-primary px-2 py-0.5 rounded-sm inline-block">DIDI, M.Pd.,Gr.</span>
           </h2>
         </div>
 
         <!-- Right 1/3 Column: 3 Stacked Big-Number Stat Rows -->
-        <div class="lg:col-span-4 flex flex-col border-t border-outline">
-          <div class="py-gutter-md border-b border-outline flex items-baseline justify-between gap-gutter-md">
+        <div class="lg:col-span-4 flex flex-col border-t border-outline" data-reveal-stagger="90">
+          <div data-reveal class="py-gutter-md border-b border-outline flex items-baseline justify-between gap-gutter-md">
             <span class="font-mono text-mono-sm text-on-surface-variant uppercase" data-i18n="stat_1">NO. 01 COURSE SESSIONS</span>
-            <span class="font-headline text-headline-lg text-on-surface tabular-nums">14</span>
+            <span data-count-to="14" class="font-headline text-headline-lg text-on-surface tabular-nums">14</span>
           </div>
-          <div class="py-gutter-md border-b border-outline flex items-baseline justify-between gap-gutter-md">
+          <div data-reveal class="py-gutter-md border-b border-outline flex items-baseline justify-between gap-gutter-md">
             <span class="font-mono text-mono-sm text-on-surface-variant uppercase" data-i18n="stat_2">NO. 02 ESSAY QUESTIONS</span>
-            <span class="font-headline text-headline-lg text-primary tabular-nums">60+</span>
+            <span data-count-to="60" data-count-suffix="+" class="font-headline text-headline-lg text-primary tabular-nums">60+</span>
           </div>
-          <div class="py-gutter-md border-b border-outline flex items-baseline justify-between gap-gutter-md">
+          <div data-reveal class="py-gutter-md border-b border-outline flex items-baseline justify-between gap-gutter-md">
             <span class="font-mono text-mono-sm text-on-surface-variant uppercase" data-i18n="stat_3">NO. 03 COURSEWORK FILES</span>
-            <span class="font-headline text-headline-lg text-on-surface tabular-nums">4</span>
+            <span data-count-to="4" class="font-headline text-headline-lg text-on-surface tabular-nums">4</span>
           </div>
         </div>
       </div>
 
       <!-- Bottom Row: TOPICS & SKILLS MASTERED (Unified Palette, Clickable Filters to lessons.html) -->
       <div id="lessons" class="mt-14 sm:mt-16 pt-10 sm:pt-12 border-t border-outline">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-gutter-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-gutter-xl" data-reveal>
           <h3 class="font-mono text-mono-md text-on-surface uppercase tracking-widest" data-i18n="skills_heading">TOPICS &amp; SKILLS FOCUS</h3>
           <span class="font-mono text-mono-sm text-on-surface-variant" data-i18n="skills_sub">CLICK ANY MODULE TO OPEN LESSONS</span>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-md">
-          <a href="lessons.html?filter=grammar" class="group bg-surface/60 hover:bg-surface border border-outline hover:border-primary rounded-lg p-gutter-md flex flex-col items-center text-center gap-gutter-sm transition-colors duration-state-change">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-md" data-reveal-stagger="65">
+          <a href="lessons.html?filter=grammar" data-reveal class="interactive-card group bg-surface/60 hover:bg-surface border border-outline hover:border-primary rounded-lg p-gutter-md flex flex-col items-center text-center gap-gutter-sm">
             <div class="relative w-20 h-20 flex items-center justify-center">
               <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
                 <circle cx="40" cy="40" r="34" stroke="#2C2C30" stroke-width="4" fill="none"></circle>
-                <circle cx="40" cy="40" r="34" stroke="#F5A623" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="10.7"></circle>
+                <circle class="skill-ring-progress" cx="40" cy="40" r="34" stroke="#F5A623" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="10.7"></circle>
               </svg>
               <span class="absolute font-mono text-title-lg text-on-surface group-hover:text-primary transition-colors">Gr</span>
             </div>
             <p class="font-mono text-mono-sm text-on-surface-variant group-hover:text-on-surface tabular-nums">Grammar &amp; Tenses (95%)</p>
           </a>
 
-          <a href="lessons.html?filter=discussion" class="group bg-surface/60 hover:bg-surface border border-outline hover:border-primary rounded-lg p-gutter-md flex flex-col items-center text-center gap-gutter-sm transition-colors duration-state-change">
+          <a href="lessons.html?filter=discussion" data-reveal class="interactive-card group bg-surface/60 hover:bg-surface border border-outline hover:border-primary rounded-lg p-gutter-md flex flex-col items-center text-center gap-gutter-sm">
             <div class="relative w-20 h-20 flex items-center justify-center">
               <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
                 <circle cx="40" cy="40" r="34" stroke="#2C2C30" stroke-width="4" fill="none"></circle>
-                <circle cx="40" cy="40" r="34" stroke="#F5A623" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="17.1"></circle>
+                <circle class="skill-ring-progress" cx="40" cy="40" r="34" stroke="#F5A623" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="17.1"></circle>
               </svg>
               <span class="absolute font-mono text-title-lg text-on-surface group-hover:text-primary transition-colors">Dc</span>
             </div>
             <p class="font-mono text-mono-sm text-on-surface-variant group-hover:text-on-surface tabular-nums">Group Discussion (92%)</p>
           </a>
 
-          <a href="lessons.html?filter=interview" class="group bg-surface/60 hover:bg-surface border border-outline hover:border-primary rounded-lg p-gutter-md flex flex-col items-center text-center gap-gutter-sm transition-colors duration-state-change">
+          <a href="lessons.html?filter=interview" data-reveal class="interactive-card group bg-surface/60 hover:bg-surface border border-outline hover:border-primary rounded-lg p-gutter-md flex flex-col items-center text-center gap-gutter-sm">
             <div class="relative w-20 h-20 flex items-center justify-center">
               <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
                 <circle cx="40" cy="40" r="34" stroke="#2C2C30" stroke-width="4" fill="none"></circle>
-                <circle cx="40" cy="40" r="34" stroke="#F5A623" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="12.8"></circle>
+                <circle class="skill-ring-progress" cx="40" cy="40" r="34" stroke="#F5A623" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="12.8"></circle>
               </svg>
               <span class="absolute font-mono text-title-lg text-on-surface group-hover:text-primary transition-colors">Iv</span>
             </div>
             <p class="font-mono text-mono-sm text-on-surface-variant group-hover:text-on-surface tabular-nums">IT Interview (94%)</p>
           </a>
 
-          <a href="lessons.html?filter=interview" class="group bg-surface/60 hover:bg-surface border border-outline hover:border-primary rounded-lg p-gutter-md flex flex-col items-center text-center gap-gutter-sm transition-colors duration-state-change">
+          <a href="lessons.html?filter=interview" data-reveal class="interactive-card group bg-surface/60 hover:bg-surface border border-outline hover:border-primary rounded-lg p-gutter-md flex flex-col items-center text-center gap-gutter-sm">
             <div class="relative w-20 h-20 flex items-center justify-center">
               <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
                 <circle cx="40" cy="40" r="34" stroke="#2C2C30" stroke-width="4" fill="none"></circle>
-                <circle cx="40" cy="40" r="34" stroke="#F4F4F5" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="21.4"></circle>
+                <circle class="skill-ring-progress" cx="40" cy="40" r="34" stroke="#F4F4F5" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="21.4"></circle>
               </svg>
               <span class="absolute font-mono text-title-lg text-on-surface group-hover:text-primary transition-colors">Pr</span>
             </div>
             <p class="font-mono text-mono-sm text-on-surface-variant group-hover:text-on-surface tabular-nums">Presentation (90%)</p>
           </a>
 
-          <a href="lessons.html?filter=discussion" class="group bg-surface/60 hover:bg-surface border border-outline hover:border-primary rounded-lg p-gutter-md flex flex-col items-center text-center gap-gutter-sm transition-colors duration-state-change">
+          <a href="lessons.html?filter=discussion" data-reveal class="interactive-card group bg-surface/60 hover:bg-surface border border-outline hover:border-primary rounded-lg p-gutter-md flex flex-col items-center text-center gap-gutter-sm">
             <div class="relative w-20 h-20 flex items-center justify-center">
               <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
                 <circle cx="40" cy="40" r="34" stroke="#2C2C30" stroke-width="4" fill="none"></circle>
-                <circle cx="40" cy="40" r="34" stroke="#F4F4F5" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="19.2"></circle>
+                <circle class="skill-ring-progress" cx="40" cy="40" r="34" stroke="#F4F4F5" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="19.2"></circle>
               </svg>
               <span class="absolute font-mono text-title-lg text-on-surface group-hover:text-primary transition-colors">Wr</span>
             </div>
             <p class="font-mono text-mono-sm text-on-surface-variant group-hover:text-on-surface tabular-nums">Academic Writing (91%)</p>
           </a>
 
-          <a href="group6.html" class="group bg-surface/60 hover:bg-surface border border-outline hover:border-primary rounded-lg p-gutter-md flex flex-col items-center text-center gap-gutter-sm transition-colors duration-state-change">
+          <a href="group6.html" data-reveal class="interactive-card group bg-surface/60 hover:bg-surface border border-outline hover:border-primary rounded-lg p-gutter-md flex flex-col items-center text-center gap-gutter-sm">
             <div class="relative w-20 h-20 flex items-center justify-center">
               <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
                 <circle cx="40" cy="40" r="34" stroke="#2C2C30" stroke-width="4" fill="none"></circle>
-                <circle cx="40" cy="40" r="34" stroke="#F4F4F5" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="23.5"></circle>
+                <circle class="skill-ring-progress" cx="40" cy="40" r="34" stroke="#F4F4F5" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="23.5"></circle>
               </svg>
               <span class="absolute font-mono text-title-lg text-on-surface group-hover:text-primary transition-colors">Sp</span>
             </div>
@@ -343,7 +343,7 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
         <!-- Left Column: Index, Title, Tags, Up/Down Switchers, Primary CTA -->
-        <div class="lg:col-span-5 flex flex-col items-start gap-gutter-md">
+        <div class="lg:col-span-5 flex flex-col items-start gap-gutter-md" data-reveal>
           <span id="showcase-index" class="font-headline text-6xl sm:text-display-xl text-primary leading-none tabular-nums">01</span>
           <h2 id="showcase-title" class="font-headline text-headline-md text-on-surface uppercase text-balance">
             GROUP 6: DISCUSSION &amp; INTERVIEW PRACTICE
@@ -370,10 +370,10 @@
         </div>
 
         <!-- Center/Right: Stacked Document Preview Card (No nested interactive controls) -->
-        <div class="lg:col-span-7 flex flex-col items-center">
-          <div class="relative w-full max-w-lg py-4 sm:py-6">
-            <div aria-hidden="true" class="hidden sm:block absolute inset-x-6 top-2 bottom-10 bg-surface-container-high border border-outline rounded-lg rotate-2 opacity-60"></div>
-            <div aria-hidden="true" class="hidden sm:block absolute inset-x-3 top-4 bottom-8 bg-surface-container border border-outline rounded-lg -rotate-1 opacity-80"></div>
+        <div class="lg:col-span-7 flex flex-col items-center" data-reveal>
+          <div id="showcase-deck" class="showcase-deck relative w-full max-w-lg py-4 sm:py-6">
+            <div aria-hidden="true" class="stack-layer-back hidden sm:block absolute inset-x-6 top-2 bottom-10 bg-surface-container-high border border-outline rounded-lg rotate-2 opacity-60"></div>
+            <div aria-hidden="true" class="stack-layer-mid hidden sm:block absolute inset-x-3 top-4 bottom-8 bg-surface-container border border-outline rounded-lg -rotate-1 opacity-80"></div>
 
             <article class="relative z-10 bg-surface border border-outline rounded-lg p-gutter-lg shadow-xl shadow-black/40 flex flex-col gap-4">
               <div class="flex items-center justify-between border-b border-outline pb-3">
@@ -453,8 +453,8 @@
   </main>
 
   <!-- FILE INSPECTOR MODAL -->
-  <div id="file-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 bg-canvas/85 backdrop-blur-md flex items-center justify-center p-gutter-md sm:p-gutter-lg overscroll-contain">
-    <div class="bg-surface border border-outline-strong rounded-lg max-w-lg w-full p-gutter-lg flex flex-col gap-gutter-md shadow-2xl shadow-black/60">
+  <div id="file-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title" class="modal-backdrop fixed inset-0 z-50 bg-canvas/85 backdrop-blur-md flex items-center justify-center p-gutter-md sm:p-gutter-lg overscroll-contain">
+    <div class="modal-panel bg-surface border border-outline-strong rounded-lg max-w-lg w-full p-gutter-lg flex flex-col gap-gutter-md shadow-2xl shadow-black/60">
       <div class="flex items-center justify-between border-b border-outline pb-3">
         <span id="modal-tag" class="font-mono text-mono-sm text-primary uppercase">COURSEWORK ARCHIVE</span>
         <button type="button" id="close-modal" aria-label="Close file inspector" class="w-10 h-10 rounded-full border border-outline-strong text-on-surface-variant hover:text-on-surface hover:border-primary flex items-center justify-center transition-colors">
@@ -610,24 +610,45 @@
       };
 
       let currentIdx = 0;
+      let nudgeTimer = null;
 
-      function renderItem(idx) {
+      function renderItem(idx, animate) {
         currentIdx = (idx + items.length) % items.length;
         const item = items[currentIdx];
         const isId = globalThis.PortfolioUI.getLanguage() === 'id';
 
-        document.getElementById("showcase-index").textContent = item.index;
-        document.getElementById("showcase-title").textContent = isId ? item.titleId : item.title;
-        document.getElementById("showcase-tags").textContent = item.tags;
-        document.getElementById("card-badge").textContent = item.badge;
-        document.getElementById("card-format").textContent = item.format;
-        document.getElementById("card-title").textContent = isId ? item.cardTitleId : item.cardTitle;
-        document.getElementById("card-desc").textContent = isId ? item.cardDescId : item.cardDesc;
+        const idxEl = document.getElementById("showcase-index");
+        const titleEl = document.getElementById("showcase-title");
+        const tagsEl = document.getElementById("showcase-tags");
+        const badgeEl = document.getElementById("card-badge");
+        const formatEl = document.getElementById("card-format");
+        const cardTitleEl = document.getElementById("card-title");
+        const cardDescEl = document.getElementById("card-desc");
+
+        idxEl.textContent = item.index;
+        titleEl.textContent = isId ? item.titleId : item.title;
+        tagsEl.textContent = item.tags;
+        badgeEl.textContent = item.badge;
+        formatEl.textContent = item.format;
+        cardTitleEl.textContent = isId ? item.cardTitleId : item.cardTitle;
+        cardDescEl.textContent = isId ? item.cardDescId : item.cardDesc;
         document.getElementById("modal-title").textContent = isId ? item.titleId : item.title;
         document.getElementById("modal-meta-1").textContent = item.meta1;
         document.getElementById("modal-meta-2").textContent = item.meta2;
         document.getElementById("open-reader-link").setAttribute("href", `files.html?doc=${currentIdx}`);
         document.getElementById("modal-files-page").setAttribute("href", `files.html?doc=${currentIdx}`);
+
+        if (animate) {
+          [idxEl, titleEl, tagsEl, cardTitleEl, cardDescEl].forEach((el) => {
+            globalThis.PortfolioUI.triggerSwap(el);
+          });
+          const deck = document.getElementById("showcase-deck");
+          if (deck && !globalThis.PortfolioUI.prefersReducedMotion()) {
+            deck.classList.add("is-nudged");
+            clearTimeout(nudgeTimer);
+            nudgeTimer = setTimeout(() => deck.classList.remove("is-nudged"), 280);
+          }
+        }
 
         const dlBtn = document.getElementById("modal-download");
         const prevBtn = document.getElementById("modal-preview");
@@ -651,31 +672,43 @@
         });
       }
 
-      document.getElementById("prev-file").addEventListener("click", () => renderItem(currentIdx - 1));
-      document.getElementById("next-file").addEventListener("click", () => renderItem(currentIdx + 1));
+      document.getElementById("prev-file").addEventListener("click", () => renderItem(currentIdx - 1, true));
+      document.getElementById("next-file").addEventListener("click", () => renderItem(currentIdx + 1, true));
 
       document.querySelectorAll(".file-pill").forEach((pill) => {
         pill.addEventListener("click", () => {
-          renderItem(Number(pill.getAttribute("data-idx")));
+          renderItem(Number(pill.getAttribute("data-idx")), true);
         });
       });
 
       const modal = document.getElementById("file-modal");
       let lastTrigger = null;
       let releaseTrap = () => {};
+      let closeTimer = null;
 
       function openModal(triggerEl) {
+        clearTimeout(closeTimer);
         lastTrigger = triggerEl || document.activeElement;
-        renderItem(currentIdx);
+        renderItem(currentIdx, false);
         modal.hidden = false;
+        requestAnimationFrame(() => modal.classList.add("is-open"));
         releaseTrap = globalThis.PortfolioUI.trapFocus(modal, closeModal);
       }
 
       function closeModal() {
-        modal.hidden = true;
+        modal.classList.remove("is-open");
         releaseTrap();
-        if (lastTrigger && typeof lastTrigger.focus === "function") {
-          lastTrigger.focus();
+        const finishClose = () => {
+          modal.hidden = true;
+          if (lastTrigger && typeof lastTrigger.focus === "function") {
+            lastTrigger.focus();
+          }
+        };
+        if (globalThis.PortfolioUI.prefersReducedMotion()) {
+          finishClose();
+        } else {
+          clearTimeout(closeTimer);
+          closeTimer = setTimeout(finishClose, 200);
         }
       }
 
